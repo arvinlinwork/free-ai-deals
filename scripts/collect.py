@@ -124,7 +124,19 @@ def parse_openrouter() -> dict:
     }
 
 
-def parse_github_project(repo: str, slug: str, name: str, category: str, category_slug: str, tags: list[str], summary: str, parser_id: str) -> dict:
+def parse_github_project(
+    repo: str,
+    slug: str,
+    name: str,
+    category: str,
+    category_slug: str,
+    tags: list[str],
+    summary: str,
+    parser_id: str,
+    short_description: str,
+    seo_description: str,
+    confidence: float,
+) -> dict:
     repo_url = f"https://github.com/{repo}"
     readme_url = f"https://raw.githubusercontent.com/{repo}/main/README.md"
     license_url = f"https://raw.githubusercontent.com/{repo}/main/LICENSE"
@@ -171,9 +183,9 @@ def parse_github_project(repo: str, slug: str, name: str, category: str, categor
         "status": "free_now",
         "source": {"url": repo_url, "checked_at": now_iso(), "parser_id": parser_id},
         "last_verified_at": now_iso(),
-        "confidence": 0.85,
-        "seo": {"title": f"{name} 开源项目信息", "description": description[:160]},
-        "short_description": f"{description} 该项目可按官方仓库说明自行获取和部署，本地使用成本主要来自机器环境；不同依赖、模型或许可证条款仍需以官方 LICENSE 和 README 为准。",
+        "confidence": confidence,
+        "seo": {"title": f"{name} 项目信息", "description": seo_description[:160]},
+        "short_description": short_description,
         "claim_steps": [
             "打开 GitHub 仓库查看 README 和 LICENSE",
             "按官方说明在本机或服务器完成部署",
@@ -194,6 +206,9 @@ def parse_ollama() -> dict:
         tags=["开源", "本地部署", "开发者"],
         summary="本地运行成本主要来自机器算力；不同模型本身的许可证和使用限制需要另行核对。",
         parser_id="ollama_github_v1",
+        short_description="Ollama 用于在本机或服务器上运行开源大模型，适合本地原型验证、离线使用和开发者测试。官方仓库提供 MIT License 下的项目代码；不同模型文件、模型权重和上游许可证仍需单独核对。使用时的主要成本来自机器算力、内存和磁盘空间，具体模型规模与性能需按本地环境评估。",
+        seo_description="Ollama 本地运行开源大模型，查看仓库说明、许可证和部署方式。",
+        confidence=0.85,
     )
 
 
@@ -207,8 +222,12 @@ def parse_open_webui() -> dict:
         tags=["自托管", "开源界面", "本地AI"],
         summary="可连接 Ollama 本地模型和 OpenAI 兼容 API；许可证包含多许可证/品牌保留要求，发布前需人工核对 LICENSE_NOTICE。",
         parser_id="open_webui_github_v1",
+        short_description="Open WebUI 是一个自托管 Web 界面，可连接 Ollama 本地模型或 OpenAI 兼容 API。其仓库采用分阶段多许可证：早期代码分别受 MIT、BSD 3-Clause 覆盖，较新代码受 Open WebUI License 约束；再分发需保留版权和条款，品牌名称与标识在终端用户超阈值或未取得书面许可时不得移除或修改。本站仅整理部署信息，不替代法律复核。",
+        seo_description="Open WebUI 自托管界面，支持连接 Ollama 与兼容 API；许可证和品牌限制需人工复核。",
+        confidence=0.55,
     )
-    project["free_offer"]["eligibility"] += "；功能描述与二次使用条款建议人工复核"
+    project["free_offer"]["eligibility"] += "；多许可证与品牌保留条款需人工复核，不视为宽松开源许可"
+    project["disclosure"] = "本页仅整理 Open WebUI 的自托管部署信息；许可证、再分发条件和品牌保留限制以官方 LICENSE/LICENSE_NOTICE 为准，上线前需完成人工合规复核。"
     return project
 
 

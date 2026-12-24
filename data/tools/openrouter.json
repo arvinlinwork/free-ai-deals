@@ -30,10 +30,10 @@
   "status": "free_now",
   "source": {
     "url": "https://openrouter.ai/pricing",
-    "checked_at": "2026-12-24T11:01:06+08:00",
+    "checked_at": "2026-12-24T11:04:25+08:00",
     "parser_id": "openrouter_pricing_v1"
   },
-  "last_verified_at": "2026-12-24T11:01:06+08:00",
+  "last_verified_at": "2026-12-24T11:04:25+08:00",
   "confidence": 0.9,
   "seo": {
     "title": "OpenRouter 免费模型与 API 额度查看",

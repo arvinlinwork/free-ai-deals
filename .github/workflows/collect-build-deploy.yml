@@ -34,20 +34,28 @@ jobs:
         run: python scripts/classify_changes.py --old-dir data/baseline --new-dir data/tools
 
       - name: Generate static pages
+        env:
+          FREE_AI_DEALS_BASE_URL: ${{ secrets.FREE_AI_DEALS_BASE_URL }}
         run: python scripts/generate_pages.py
-
-      - name: Upload static build
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
 
   deploy:
     needs: collect-validate-build
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    environment: cloudflare-pages
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate static pages
+        env:
+          FREE_AI_DEALS_BASE_URL: ${{ secrets.FREE_AI_DEALS_BASE_URL }}
+        run: python scripts/generate_pages.py
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          projectName: free-ai-deals
+          directory: dist
+          branch: main

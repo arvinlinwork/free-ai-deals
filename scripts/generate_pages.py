@@ -8,12 +8,13 @@ from __future__ import annotations
 
 import html
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
 DATA_DIR = Path("data/tools")
 OUTPUT_DIR = Path("dist")
-BASE_URL = "https://example.com"
+BASE_URL = os.environ.get("FREE_AI_DEALS_BASE_URL", "https://example.com").rstrip("/")
 
 AGGREGATES = [
     {"slug": "free-now", "status": "free_now", "title": "当前可免费领取的 AI 工具"},

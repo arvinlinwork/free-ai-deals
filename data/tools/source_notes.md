@@ -14,3 +14,12 @@
 - `validate.py data/tools` 本地结构化校验通过。
 - 暂未发现必须新增的 schema 字段；`quota_value = null` 已能表达“开源自部署、无云端额度”。
 - 待后续任务验证：GitHub 页面是否可稳定用脚本解析，OpenRouter 定价表格字段是否会调整。
+
+## Open WebUI 许可证人工复核（2026-12-24）
+
+复核文件：`https://github.com/open-webui/open-webui` 仓库的 `LICENSE` 与 `LICENSE_NOTICE`。
+
+- 仓库为分阶段多许可证：早期代码分别受 MIT、BSD 3-Clause 覆盖；较新代码受 Open WebUI License 约束。
+- Open WebUI License 要求再分发保留版权、条款和免责声明；不得将版权方或贡献者姓名用于背书。
+- 品牌名称、标识或界面标识在滚动 30 天内终端用户超过 50 人，或未取得版权方书面许可、未取得企业许可时，不得移除、遮蔽或替换。
+- 结论：Open WebUI 不能按宽松开源项目处理；本站保留 `needs_review`，`confidence` 调整为 0.55，disclosure 已补充许可证与品牌限制提示。正式上线前仍建议由具备法律判断能力的人员复核具体使用场景。

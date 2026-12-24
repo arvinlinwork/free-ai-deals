@@ -30,16 +30,16 @@
   "status": "free_now",
   "source": {
     "url": "https://github.com/ollama/ollama",
-    "checked_at": "2026-12-24T11:01:07+08:00",
+    "checked_at": "2026-12-24T11:04:26+08:00",
     "parser_id": "ollama_github_v1"
   },
-  "last_verified_at": "2026-12-24T11:01:07+08:00",
+  "last_verified_at": "2026-12-24T11:04:26+08:00",
   "confidence": 0.85,
   "seo": {
-    "title": "Ollama 开源项目信息",
-    "description": "Start building with open models. Access the latest releases locally or in the cloud with complete privacy."
+    "title": "Ollama 项目信息",
+    "description": "Ollama 本地运行开源大模型，查看仓库说明、许可证和部署方式。"
   },
-  "short_description": "Start building with open models. Access the latest releases locally or in the cloud with complete privacy. 该项目可按官方仓库说明自行获取和部署，本地使用成本主要来自机器环境；不同依赖、模型或许可证条款仍需以官方 LICENSE 和 README 为准。",
+  "short_description": "Ollama 用于在本机或服务器上运行开源大模型，适合本地原型验证、离线使用和开发者测试。官方仓库提供 MIT License 下的项目代码；不同模型文件、模型权重和上游许可证仍需单独核对。使用时的主要成本来自机器算力、内存和磁盘空间，具体模型规模与性能需按本地环境评估。",
   "claim_steps": [
     "打开 GitHub 仓库查看 README 和 LICENSE",
     "按官方说明在本机或服务器完成部署",
