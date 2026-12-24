@@ -91,7 +91,7 @@ python scripts/classify_changes.py --old-dir old/ --new-dir data/tools
 - 任务 3：本地采集 → 校验 → 分级 → 静态页生成 → 本地访问闭环已跑通，记录见 `logs/task3-local-run-2026-12-24.md`。
 - 任务 4A：远程 GitHub 仓库、GitHub Actions 构建部署和 GitHub Pages 线上闭环已跑通，记录见 `logs/task4a-deployment-2026-12-24.md`。
 - 线上站点：https://arvinlinwork.github.io/free-ai-deals/
-- 任务 4B：常规小变动、新增工具、额度超阈值、链接风险四类真实 PR 闸门已验证；PR-1 自动合并，PR-2 至 PR-4 按预期人工复核后关闭，记录见 `logs/task4b-pr-gate-2026-12-24.md`。
+- 任务 4B：常规小变动、新增工具、额度超阈值、链接风险四类真实 PR 闸门已验证；PR-1 自动合并，PR-2 至 PR-4 按预期人工复核后关闭；`main` 已开启并要求 `pr-gate` 状态检查，记录见 `logs/task4b-pr-gate-2026-12-24.md`。
 
 ## 后续优先级
 
