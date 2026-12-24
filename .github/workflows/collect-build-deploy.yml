@@ -64,7 +64,7 @@ jobs:
         run: |
           AUTO_MERGE=$(python -c "import json; print(json.load(open('logs/classify_pr.json'))['auto_merge'])")
           if [ "$AUTO_MERGE" = "True" ]; then
-            gh pr merge "$PR_NUMBER" --auto --squash
+            gh pr merge "$PR_NUMBER" --squash
           else
             echo "Classification result requires manual review; skipping auto-merge."
           fi
