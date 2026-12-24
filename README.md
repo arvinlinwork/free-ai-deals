@@ -86,6 +86,15 @@ python scripts/classify_changes.py --old-dir old/ --new-dir data/tools
 5. 第 1 天同时上线联盟链接、邮件订阅入口、推广位免费试投入口。
 6. 用 2–3 个真实数据源跑通“采集 → 校验 → PR → 合并 → 部署”闭环。
 
+## 当前进度
+
+- 任务 3：本地采集 → 校验 → 分级 → 静态页生成 → 本地访问闭环已跑通，记录见 `logs/task3-local-run-2026-12-24.md`。
+- 任务 4A：远程 GitHub 仓库、GitHub Actions 构建部署和 GitHub Pages 线上闭环已跑通，记录见 `logs/task4a-deployment-2026-12-24.md`。
+- 线上站点：https://arvinlinwork.github.io/free-ai-deals/
+- 任务 4B：常规小变动、新增工具、额度超阈值、链接风险四类真实 PR 闸门已验证；PR-1 自动合并，PR-2 至 PR-4 按预期人工复核后关闭，记录见 `logs/task4b-pr-gate-2026-12-24.md`。
+
 ## 后续优先级
 
-任务 3 已在本地跑通采集 → 校验 → 分级 → 静态页生成 → 本地访问；真实 Actions、远程仓库和线上部署凭证尚未接入，运行记录见 `logs/task3-local-run-2026-12-24.md`。
+- 开启 `main` 分支保护后，再复测自动合并与人工复核闸门。
+- 正式收录前接入定时链接可达性巡检，并保留 Cloudflare Pages 迁移选项。
+- Open WebUI 许可证、品牌保留和再分发限制需由具备法律判断能力的人员最终复核。
