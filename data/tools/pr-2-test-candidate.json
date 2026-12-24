@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "id": "pr-2-test-candidate",
+  "slug": "pr-2-test-candidate",
+  "name": "PR-2 测试候选",
+  "category": "测试候选",
+  "category_slug": "test-candidate",
+  "tags": ["闸门测试", "待人工复核"],
+  "website": "https://example.com/free-ai-test",
+  "affiliate_url": "https://example.com/free-ai-test",
+  "free_offer": {
+    "offer_type": "trial",
+    "quota_value": 10,
+    "quota_unit": "credits",
+    "reset_cycle": "unknown",
+    "eligibility": "仅用于验证新增工具进入人工复核闸门，不代表正式收录。",
+    "expires_at": null,
+    "claim_url": "https://example.com/free-ai-test",
+    "notes": "该条目仅在 PR 分支存在，PR 不自动合并；正式收录前需补充真实数据源、额度和链接核验。"
+  },
+  "pricing": {
+    "free_plan": true,
+    "paid_from": null,
+    "currency": "unknown"
+  },
+  "status": "new",
+  "source": {
+    "url": "https://example.com/free-ai-test",
+    "checked_at": "2026-12-24T18:40:00+08:00",
+    "parser_id": "pr2_gate_test"
+  },
+  "last_verified_at": "2026-12-24T18:40:00+08:00",
+  "confidence": 0.4,
+  "seo": {
+    "title": "PR-2 测试候选工具",
+    "description": "用于验证新增工具进入人工复核闸门的测试条目，不代表正式收录。"
+  },
+  "short_description": "该条目是 4B 闸门验证用的新增测试候选，仅用于确认新增工具不会被自动合并。它不对应已经核验过的真实 AI 免费额度、价格、链接或条款；正式收录前需要由人工补充官方数据源、核对当前可用额度、确认链接可达性，并重新评估合规披露、页面说明和替代关系。",
+  "claim_steps": [
+    "核对该候选是否为真实可访问服务",
+    "补充官方来源与额度记录",
+    "人工复核通过后再决定是否收录"
+  ],
+  "alternatives": ["openrouter"],
+  "disclosure": "本测试条目不包含私人推广佣金；未通过人工复核前不得视为正式福利推荐。"
+}
