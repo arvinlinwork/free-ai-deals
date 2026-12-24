@@ -57,16 +57,29 @@ jobs:
           name: classify-pr
           path: logs/classify_pr.json
 
-      - name: Enable auto-merge for approved changes
+  post-merge:
+    needs: pr-gate
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Download PR classification
+        uses: actions/download-artifact@v4
+        with:
+          name: classify-pr
+
+      - name: Merge approved changes after gate completes
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          AUTO_MERGE=$(python -c "import json; print(json.load(open('logs/classify_pr.json'))['auto_merge'])")
+          AUTO_MERGE=$(python -c "import json; print(json.load(open('classify_pr.json'))['auto_merge'])")
           if [ "$AUTO_MERGE" = "True" ]; then
             gh pr merge "$PR_NUMBER" --squash --admin
           else
-            echo "Classification result requires manual review; skipping auto-merge."
+            echo "Classification result requires manual review; skipping merge."
           fi
 
   build:
