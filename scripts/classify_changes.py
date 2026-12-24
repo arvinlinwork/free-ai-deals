@@ -21,6 +21,10 @@ from typing import Any
 QUOTA_CHANGE_LIMIT = 0.20
 PRICE_CHANGE_LIMIT = 0.20
 REVIEW_FIELDS = {"id", "slug", "name", "category", "website", "status"}
+REVIEW_NESTED_FIELDS = {
+    "free_offer.claim_url": "兑换链接",
+    "affiliate_url": "引流链接",
+}
 KEY_DIFF_FIELDS = {
     "name", "status", "quota_value", "quota_unit", "paid_from",
     "currency", "expires_at", "claim_url", "affiliate_url",
@@ -33,6 +37,13 @@ def load_json(path: Path) -> dict[str, Any] | None:
     except json.JSONDecodeError:
         return None
     return data if isinstance(data, dict) and data.get("schema_version") else None
+
+
+def get_nested(data: dict[str, Any], dotted: str) -> Any:
+    value: Any = data
+    for part in dotted.split("."):
+        value = value.get(part) if isinstance(value, dict) else None
+    return value
 
 
 def safe_ratio(old: Any, new: Any) -> float | None:
@@ -64,6 +75,12 @@ def classify_one(old: dict | None, new: dict) -> tuple[str, list[str]]:
     for field in REVIEW_FIELDS:
         if old.get(field) != new.get(field):
             reasons.append(f"关键字段 {field} 发生变化。")
+
+    for dotted, label in REVIEW_NESTED_FIELDS.items():
+        old_value = get_nested(old, dotted)
+        new_value = get_nested(new, dotted)
+        if old_value != new_value:
+            reasons.append(f"{label}发生变化，需人工确认链接风险。")
 
     old_offer_text = json.dumps(old.get("free_offer", {}), ensure_ascii=False)
     new_offer_text = json.dumps(new.get("free_offer", {}), ensure_ascii=False)
