@@ -15,7 +15,7 @@
   "affiliate_url": "https://openrouter.ai/pricing",
   "free_offer": {
     "offer_type": "free_tier",
-    "quota_value": 50,
+    "quota_value": 80,
     "quota_unit": "requests",
     "reset_cycle": "daily",
     "eligibility": "免费账户；官方定价页显示 Free 档",
