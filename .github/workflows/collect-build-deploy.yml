@@ -1,6 +1,8 @@
 name: collect-build-deploy
 
 on:
+  pull_request:
+    types: [opened, synchronize, reopened]
   push:
     branches: [main]
   schedule:
@@ -8,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
   pull-requests: write
@@ -18,7 +20,57 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  pr-gate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch main baseline
+        run: git fetch origin main
+
+      - name: Checkout baseline data
+        run: |
+          mkdir -p data/baseline
+          git worktree add data/baseline origin/main
+
+      - name: Validate PR structured data
+        run: python scripts/validate.py data/tools
+
+      - name: Classify PR changes
+        run: |
+          mkdir -p logs
+          python scripts/classify_changes.py \
+            --old-dir data/baseline/data/tools \
+            --new-dir data/tools > logs/classify_pr.json
+          cat logs/classify_pr.json
+
+      - name: Upload PR classification
+        uses: actions/upload-artifact@v4
+        with:
+          name: classify-pr
+          path: logs/classify_pr.json
+
+      - name: Enable auto-merge for approved changes
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          AUTO_MERGE=$(python -c "import json; print(json.load(open('logs/classify_pr.json'))['auto_merge'])")
+          if [ "$AUTO_MERGE" = "True" ]; then
+            gh pr merge "$PR_NUMBER" --auto --squash
+          else
+            echo "Classification result requires manual review; skipping auto-merge."
+          fi
+
   build:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -54,6 +106,7 @@ jobs:
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
