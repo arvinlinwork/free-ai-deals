@@ -1,0 +1,53 @@
+name: collect-build-deploy
+
+on:
+  schedule:
+    - cron: "30 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  collect-validate-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Preserve baseline data
+        run: cp -r data/tools data/baseline
+
+      - name: Collect source data
+        run: python scripts/collect.py
+
+      - name: Validate structured data
+        run: python scripts/validate.py data/tools
+
+      - name: Classify changes for PR gate
+        run: python scripts/classify_changes.py --old-dir data/baseline --new-dir data/tools
+
+      - name: Generate static pages
+        run: python scripts/generate_pages.py
+
+      - name: Upload static build
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: collect-validate-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,38 @@
+{
+  "auto_merge": false,
+  "items": [
+    {
+      "slug": "ollama",
+      "decision": "auto_merge",
+      "reasons": [
+        "常规字段变动，硬性校验通过后可自动合并。"
+      ],
+      "diff": {
+        "status": "changed",
+        "fields": {}
+      }
+    },
+    {
+      "slug": "open-webui",
+      "decision": "needs_review",
+      "reasons": [
+        "数据源标记为人工复核，不能自动合并。"
+      ],
+      "diff": {
+        "status": "changed",
+        "fields": {}
+      }
+    },
+    {
+      "slug": "openrouter",
+      "decision": "auto_merge",
+      "reasons": [
+        "常规字段变动，硬性校验通过后可自动合并。"
+      ],
+      "diff": {
+        "status": "changed",
+        "fields": {}
+      }
+    }
+  ]
+}

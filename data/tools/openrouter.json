@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "id": "openrouter",
+  "slug": "openrouter",
+  "name": "OpenRouter",
+  "category": "API聚合",
+  "category_slug": "api-aggregator",
+  "tags": [
+    "免费模型",
+    "API",
+    "开发者"
+  ],
+  "website": "https://openrouter.ai",
+  "affiliate_url": "https://openrouter.ai/pricing",
+  "free_offer": {
+    "offer_type": "free_tier",
+    "quota_value": 50,
+    "quota_unit": "requests",
+    "reset_cycle": "daily",
+    "eligibility": "免费账户；官方定价页显示 Free 档",
+    "expires_at": null,
+    "claim_url": "https://openrouter.ai/chat",
+    "notes": "免费模型 25+ free models，免费提供方 4 free providers；免费模型清单和限额可能随账号层级变化。"
+  },
+  "pricing": {
+    "free_plan": true,
+    "paid_from": null,
+    "currency": "unknown"
+  },
+  "status": "free_now",
+  "source": {
+    "url": "https://openrouter.ai/pricing",
+    "checked_at": "2026-12-24T11:01:06+08:00",
+    "parser_id": "openrouter_pricing_v1"
+  },
+  "last_verified_at": "2026-12-24T11:01:06+08:00",
+  "confidence": 0.9,
+  "seo": {
+    "title": "OpenRouter 免费模型与 API 额度查看",
+    "description": "OpenRouter 免费档可访问免费模型，官方定价页显示每天请求限额。"
+  },
+  "short_description": "OpenRouter 是一个模型聚合入口，免费账户可在官方聊天页或 API 中调用免费模型。官方定价页写明 Free 档包含免费模型、免费提供方、聊天与 API 访问，以及每天请求限额。该页面适合开发者、原型验证和小额度测试；具体可用模型会随免费模型上下线变化，接入前仍需要在账户或定价页核对当前剩余次数与模型范围。",
+  "claim_steps": [
+    "打开 OpenRouter 官方定价页查看 Free 档权益",
+    "进入聊天页或 API 页面选择免费模型",
+    "如需 API 调用，在账号内创建并使用同一个 API Key"
+  ],
+  "alternatives": [
+    "ollama",
+    "open-webui"
+  ],
+  "disclosure": "本页可能包含联盟或引流链接，点击后我们可能获得佣金，不影响你的价格；当前示例未填写私人推广标识。"
+}

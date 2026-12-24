@@ -1,0 +1,36 @@
+---
+const { title, description, tools, canonical } = Astro.props;
+const MIN_ITEMS_NOINDEX = 3;
+const MIN_COMPARE_ITEMS = 5;
+const noindex = tools.length < MIN_ITEMS_NOINDEX;
+---
+
+<html>
+  <head>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="canonical" href={canonical} />
+  </head>
+  <body>
+    <h1>{title}</h1>
+    <p>{description}</p>
+
+    {tools.length === 0 ? (
+      <p>当前暂无符合条件的工具。</p>
+    ) : (
+      <ul>
+        {tools.map((tool) => (
+          <li>
+            <a href={`/tools/${tool.slug}/`}>{tool.name}</a>
+            <span> · {tool.category} · {tool.status}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    {tools.length < MIN_COMPARE_ITEMS && (
+      <p>聚合工具不足 5 个，暂不生成对比榜单页。</p>
+    )}
+  </body>
+</html>

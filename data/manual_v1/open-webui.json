@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "id": "open-webui",
+  "slug": "open-webui",
+  "name": "Open WebUI",
+  "category": "自托管界面",
+  "tags": ["自托管", "开源界面", "本地AI"],
+  "website": "https://github.com/open-webui/open-webui",
+  "affiliate_url": "https://github.com/open-webui/open-webui",
+  "free_offer": {
+    "offer_type": "open_source_free",
+    "quota_value": null,
+    "quota_unit": "unknown",
+    "reset_cycle": "one_time",
+    "eligibility": "可自托管部署；GitHub 页面标注 self-hosted 主题和 LICENSE 文件",
+    "expires_at": null,
+    "claim_url": "https://github.com/open-webui/open-webui",
+    "notes": "该项目许可证包含品牌保留要求等条款，部署和二次使用前需要阅读 LICENSE_NOTICE。"
+  },
+  "pricing": {
+    "free_plan": true,
+    "paid_from": null,
+    "currency": "unknown"
+  },
+  "status": "free_now",
+  "source": {
+    "url": "https://github.com/open-webui/open-webui",
+    "checked_at": "2026-12-24T10:53:52+08:00",
+    "parser_id": "open_webui_github_v1"
+  },
+  "last_verified_at": "2026-12-24T10:53:52+08:00",
+  "confidence": 0.85,
+  "seo": {
+    "title": "Open WebUI 自托管 AI 界面",
+    "description": "Open WebUI 是可自托管的 AI 界面，支持连接 Ollama 和 OpenAI 兼容 API。"
+  },
+  "short_description": "Open WebUI 是一个可自部署的 AI 对话界面，适合已经有本地模型或兼容 API、希望获得独立网页端的用户。GitHub 仓库主题包含 self-hosted，项目描述写明可连接 Ollama 本地模型，也可接入 OpenAI 兼容 API。它不直接提供云端模型额度，核心价值是把本地或已有 API 后端包装成可管理的网页界面；部署前应阅读仓库中的 LICENSE 和 LICENSE_NOTICE，确认品牌保留、源码再分发等限制是否符合使用场景。",
+  "claim_steps": [
+    "打开 Open WebUI GitHub 仓库查看 README、LICENSE 和部署文档",
+    "按官方说明完成自托管部署",
+    "在设置中连接 Ollama 或其他 OpenAI 兼容 API 后端"
+  ],
+  "alternatives": ["ollama", "openrouter"],
+  "disclosure": "本页为自托管项目信息整理，不包含私人推广佣金；许可证限制以官方仓库文件为准。"
+}

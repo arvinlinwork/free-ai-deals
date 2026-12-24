@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "id": "open-webui",
+  "slug": "open-webui",
+  "name": "Open WebUI",
+  "category": "自托管界面",
+  "category_slug": "self-hosted-ui",
+  "tags": [
+    "自托管",
+    "开源界面",
+    "本地AI"
+  ],
+  "website": "https://github.com/open-webui/open-webui",
+  "affiliate_url": "https://github.com/open-webui/open-webui",
+  "free_offer": {
+    "offer_type": "open_source_free",
+    "quota_value": null,
+    "quota_unit": "unknown",
+    "reset_cycle": "one_time",
+    "eligibility": "可在官方仓库获取并自行部署；LICENSE：Open WebUI License；功能描述与二次使用条款建议人工复核",
+    "expires_at": null,
+    "claim_url": "https://github.com/open-webui/open-webui",
+    "notes": "可连接 Ollama 本地模型和 OpenAI 兼容 API；许可证包含多许可证/品牌保留要求，发布前需人工核对 LICENSE_NOTICE。"
+  },
+  "pricing": {
+    "free_plan": true,
+    "paid_from": null,
+    "currency": "unknown"
+  },
+  "status": "free_now",
+  "source": {
+    "url": "https://github.com/open-webui/open-webui",
+    "checked_at": "2026-12-24T11:01:09+08:00",
+    "parser_id": "open_webui_github_v1"
+  },
+  "last_verified_at": "2026-12-24T11:01:09+08:00",
+  "confidence": 0.85,
+  "seo": {
+    "title": "Open WebUI 开源项目信息",
+    "description": "DATA_DIR=~/.open-webui uvx --python 3.12 open-webui@latest serve"
+  },
+  "short_description": "DATA_DIR=~/.open-webui uvx --python 3.12 open-webui@latest serve 该项目可按官方仓库说明自行获取和部署，本地使用成本主要来自机器环境；不同依赖、模型或许可证条款仍需以官方 LICENSE 和 README 为准。",
+  "claim_steps": [
+    "打开 GitHub 仓库查看 README 和 LICENSE",
+    "按官方说明在本机或服务器完成部署",
+    "按文档连接对应模型或兼容 API 后端"
+  ],
+  "alternatives": [
+    "openrouter",
+    "ollama"
+  ],
+  "disclosure": "本页为开源/自托管项目信息整理，不包含私人推广佣金；许可证限制以官方仓库文件为准。"
+}

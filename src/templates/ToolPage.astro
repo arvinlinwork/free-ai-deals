@@ -1,0 +1,58 @@
+---
+const { tool, related } = Astro.props;
+---
+
+<article>
+  <h1>{tool.name} 免费额度与领取方式</h1>
+
+  <section class="offer-card">
+    <p>当前状态：{tool.status}</p>
+    <p>免费额度：{tool.free_offer.quota_value ?? "以官网为准"} {tool.free_offer.quota_unit}</p>
+    <p>重置周期：{tool.free_offer.reset_cycle}</p>
+    <p>适用条件：{tool.free_offer.eligibility}</p>
+    <a href={tool.affiliate_url} rel="sponsored nofollow noopener" target="_blank">
+      查看并领取免费额度
+    </a>
+  </section>
+
+  <h2>怎么领取</h2>
+  <ol>
+    {tool.claim_steps.map((step) => <li>{step}</li>)}
+  </ol>
+
+  <h2>价格与免费计划</h2>
+  <p>是否有免费计划：{tool.pricing.free_plan ? "是" : "否"}</p>
+  <p>付费起价：{tool.pricing.paid_from ?? "未知"} {tool.pricing.currency}</p>
+
+  <h2>适合谁</h2>
+  <p>{tool.short_description}</p>
+
+  <h2>替代工具</h2>
+  <ul>
+    {related.map((x) => (
+      <li>
+        <a href={`/tools/${x.slug}/`}>{x.name}</a>
+      </li>
+    ))}
+  </ul>
+
+  <p class="disclosure">{tool.disclosure}</p>
+  <p>最后核验：{tool.last_verified_at}</p>
+  <p>
+    来源：
+    <a href={tool.source.url} rel="nofollow">{tool.source.url}</a>
+  </p>
+</article>
+
+<script type="application/ld+json">
+{JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": tool.name,
+  "offers": {
+    "@type": "Offer",
+    "price": tool.pricing.paid_from ?? "0",
+    "priceCurrency": tool.pricing.currency
+  }
+})}
+</script>

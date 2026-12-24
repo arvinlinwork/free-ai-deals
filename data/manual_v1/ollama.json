@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "id": "ollama",
+  "slug": "ollama",
+  "name": "Ollama",
+  "category": "本地模型运行",
+  "tags": ["开源", "本地部署", "开发者"],
+  "website": "https://github.com/ollama/ollama",
+  "affiliate_url": "https://github.com/ollama/ollama",
+  "free_offer": {
+    "offer_type": "open_source_free",
+    "quota_value": null,
+    "quota_unit": "unknown",
+    "reset_cycle": "one_time",
+    "eligibility": "可在本地机器自行安装使用；GitHub 仓库页面显示 MIT license",
+    "expires_at": null,
+    "claim_url": "https://github.com/ollama/ollama",
+    "notes": "本地运行成本主要来自机器算力；不同模型本身的许可证和使用限制需要另行核对。"
+  },
+  "pricing": {
+    "free_plan": true,
+    "paid_from": null,
+    "currency": "unknown"
+  },
+  "status": "free_now",
+  "source": {
+    "url": "https://github.com/ollama/ollama",
+    "checked_at": "2026-12-24T10:53:52+08:00",
+    "parser_id": "ollama_github_v1"
+  },
+  "last_verified_at": "2026-12-24T10:53:52+08:00",
+  "confidence": 0.88,
+  "seo": {
+    "title": "Ollama 本地开源模型运行工具",
+    "description": "Ollama 是 GitHub 上公开的本地模型运行项目，页面显示 MIT license，可自行安装使用。"
+  },
+  "short_description": "Ollama 用于在本地机器上拉取并运行开源大模型，适合想把模型跑在自己设备上、减少云端 API 依赖的用户。GitHub 仓库公开可见，页面显示 MIT license；项目本身免费可自行部署，但本地推理需要占用 CPU、内存或显卡资源。需要注意的是，Ollama 只提供本地运行环境，不同模型文件的许可证、商用范围和输出结果仍要以各模型官方说明为准。",
+  "claim_steps": [
+    "打开 Ollama GitHub 仓库查看 README 和 LICENSE",
+    "按官方说明在本机安装 Ollama",
+    "拉取目标模型后在本地运行或接入本地客户端"
+  ],
+  "alternatives": ["open-webui", "openrouter"],
+  "disclosure": "本页为开源项目信息整理，不包含私人推广佣金；模型许可和本地部署要求以官方仓库为准。"
+}

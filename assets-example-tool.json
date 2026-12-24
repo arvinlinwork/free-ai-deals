@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "id": "example-tool",
+  "slug": "example-tool",
+  "name": "Example Tool",
+  "category": "AI写作",
+  "tags": [
+    "免费额度",
+    "写作"
+  ],
+  "website": "https://example.com",
+  "affiliate_url": "https://example.com/?ref=yourid",
+  "free_offer": {
+    "offer_type": "free_credits",
+    "quota_value": 500,
+    "quota_unit": "credits",
+    "reset_cycle": "monthly",
+    "eligibility": "新注册用户",
+    "expires_at": null,
+    "claim_url": "https://example.com/signup",
+    "notes": "以官网实际显示为准"
+  },
+  "pricing": {
+    "free_plan": true,
+    "paid_from": 9.99,
+    "currency": "USD"
+  },
+  "status": "free_now",
+  "source": {
+    "url": "https://example.com/pricing",
+    "checked_at": "2026-12-24T08:00:00+08:00",
+    "parser_id": "example_pricing_v1"
+  },
+  "last_verified_at": "2026-12-24T08:00:00+08:00",
+  "confidence": 0.9,
+  "seo": {
+    "title": "Example Tool 免费额度怎么领",
+    "description": "Example Tool 当前免费额度、领取步骤、适用人群与替代工具。"
+  },
+  "short_description": "Example Tool 提供每月免费 credits，适合轻度写作、文案草稿和功能测试场景。免费额度、可用次数和适用条件都以官网账户页面为准；注册后需要先进入额度页面核对当前剩余数量。本页只记录可核验的字段、领取步骤和入口链接，不把额度描述成无条件开放，也不替代官网的套餐说明。",
+  "claim_steps": [
+    "打开官网注册",
+    "进入账户额度页面",
+    "确认当月免费 credits 是否到账"
+  ],
+  "alternatives": [
+    "other-tool-a",
+    "other-tool-b"
+  ],
+  "disclosure": "本页可能包含联盟链接，点击后我们可能获得佣金，不影响你的价格。"
+}
