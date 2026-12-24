@@ -45,8 +45,8 @@ python scripts/validate.py data/tools
 # 如需检查链接可达性（CI 或上线前使用）
 python scripts/validate.py data/tools --check-urls
 
-# 生成静态页占位、聚合页清单和 sitemap 清单
-python scripts/generate_pages.py
+# 生成静态页、聚合页清单和 sitemap 清单；线上域名/子路径通过环境变量注入
+FREE_AI_DEALS_BASE_URL=https://arvinlinwork.github.io FREE_AI_DEALS_BASE_PATH=/free-ai-deals python scripts/generate_pages.py
 
 # 对比新旧数据，判断自动合并或人工 review
 python scripts/classify_changes.py --old-dir old/ --new-dir data/tools
@@ -82,7 +82,7 @@ python scripts/classify_changes.py --old-dir old/ --new-dir data/tools
 1. 建仓库，放入 `tool.schema.json` 和示例 JSON。
 2. 完善 `validate.py`，先跑通硬性校验。
 3. 实现 `ToolPage.astro` 与 `AggregatePage.astro` 模板。
-4. 配置 GitHub Actions：采集 → 校验 → 生成静态页 → Cloudflare Pages 部署。
+4. 配置 GitHub Actions：采集 → 校验 → 生成静态页 → GitHub Pages 部署；Cloudflare Pages 作为后续可选迁移目标。
 5. 第 1 天同时上线联盟链接、邮件订阅入口、推广位免费试投入口。
 6. 用 2–3 个真实数据源跑通“采集 → 校验 → PR → 合并 → 部署”闭环。
 

@@ -1,16 +1,24 @@
 name: collect-build-deploy
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "30 8 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
   pull-requests: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  collect-validate-build:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -35,27 +43,22 @@ jobs:
 
       - name: Generate static pages
         env:
-          FREE_AI_DEALS_BASE_URL: ${{ secrets.FREE_AI_DEALS_BASE_URL }}
+          FREE_AI_DEALS_BASE_URL: https://arvinlinwork.github.io
+          FREE_AI_DEALS_BASE_PATH: /free-ai-deals
         run: python scripts/generate_pages.py
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
 
   deploy:
-    needs: collect-validate-build
+    needs: build
     runs-on: ubuntu-latest
-    environment: cloudflare-pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Generate static pages
-        env:
-          FREE_AI_DEALS_BASE_URL: ${{ secrets.FREE_AI_DEALS_BASE_URL }}
-        run: python scripts/generate_pages.py
-
-      - name: Deploy to Cloudflare Pages
-        uses: cloudflare/pages-action@v1
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: free-ai-deals
-          directory: dist
-          branch: main
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -15,6 +15,7 @@ from pathlib import Path
 DATA_DIR = Path("data/tools")
 OUTPUT_DIR = Path("dist")
 BASE_URL = os.environ.get("FREE_AI_DEALS_BASE_URL", "https://example.com").rstrip("/")
+BASE_PATH = os.environ.get("FREE_AI_DEALS_BASE_PATH", "").rstrip("/")
 
 AGGREGATES = [
     {"slug": "free-now", "status": "free_now", "title": "当前可免费领取的 AI 工具"},
@@ -30,6 +31,14 @@ def esc(value: object) -> str:
     return html.escape(str(value if value is not None else ""), quote=True)
 
 
+def site_url(path: str) -> str:
+    return f"{BASE_PATH}{path}" if BASE_PATH else path
+
+
+def absolute_url(path: str) -> str:
+    return f"{BASE_URL}{site_url(path)}"
+
+
 def write_page(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-")
@@ -41,7 +50,7 @@ def tool_card(tool: dict) -> str:
     quota_text = "以官网为准" if quota is None else f"{quota} {offer.get('quota_unit', '')}"
     steps = "".join(f"<li>{esc(step)}</li>" for step in tool.get("claim_steps", []))
     alternatives = "".join(
-        f"<li><a href=\"/tools/{esc(a)}/\">{esc(a)}</a></li>"
+        f"<li><a href=\"{site_url(f'/tools/{esc(a)}/')}\">{esc(a)}</a></li>"
         for a in tool.get("alternatives", [])
     )
     return f"""
@@ -81,7 +90,7 @@ def base_page(title: str, description: str, canonical: str, body: str, noindex: 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
-  <link rel="canonical" href="{BASE_URL}{esc(canonical)}">
+  <link rel="canonical" href="{absolute_url(canonical)}">
   {robots}
   {ld}
 </head>
@@ -103,7 +112,7 @@ def generate_tool_page(tool: dict) -> None:
 
 def aggregate_body(title: str, tools: list[dict]) -> str:
     items = "".join(
-        f"<li><a href=\"/tools/{esc(t['slug'])}/\">{esc(t['name'])}</a><span> · {esc(t['category'])} · {esc(t['status'])}</span></li>"
+        f"<li><a href=\"{site_url(f'/tools/{esc(t['slug'])}/')}\">{esc(t['name'])}</a><span> · {esc(t['category'])} · {esc(t['status'])}</span></li>"
         for t in tools
     )
     compare_note = "" if len(tools) >= MIN_COMPARE_ITEMS else "<p>工具不足 5 个，暂不生成对比榜单页。</p>"
@@ -117,8 +126,10 @@ def main() -> None:
     sitemap: list[dict] = []
     for tool in tools:
         generate_tool_page(tool)
+        path = f"/tools/{tool['slug']}/"
         sitemap.append({
-            "path": f"/tools/{tool['slug']}/",
+            "path": path,
+            "url": absolute_url(path),
             "lastmod": tool.get("last_verified_at"),
             "index": True,
         })
@@ -129,7 +140,8 @@ def main() -> None:
         path = OUTPUT_DIR / agg["slug"] / "index.html"
         write_page(path, base_page(agg["title"], f"{agg['title']}，共 {len(filtered)} 个工具。", f"/{agg['slug']}/", aggregate_body(agg["title"], filtered), noindex=noindex))
         if not noindex:
-            sitemap.append({"path": f"/{agg['slug']}/", "lastmod": datetime.now(timezone.utc).isoformat(), "index": True})
+            path = f"/{agg['slug']}/"
+            sitemap.append({"path": path, "url": absolute_url(path), "lastmod": datetime.now(timezone.utc).isoformat(), "index": True})
 
     categories = {(t.get("category_slug") or t["category"].lower(), t["category"]) for t in tools}
     for slug, category in sorted(categories):
@@ -138,13 +150,14 @@ def main() -> None:
         path = OUTPUT_DIR / "category" / slug / "index.html"
         write_page(path, base_page(category, f"{category} 分类下的 AI 工具。", f"/category/{slug}/", aggregate_body(category, filtered), noindex=noindex))
         if not noindex:
-            sitemap.append({"path": f"/category/{slug}/", "lastmod": datetime.now(timezone.utc).isoformat(), "index": True})
+            path = f"/category/{slug}/"
+            sitemap.append({"path": path, "url": absolute_url(path), "lastmod": datetime.now(timezone.utc).isoformat(), "index": True})
 
     home = "<h1>Free AI Deals</h1><p>本地静态站构建示例。</p>"
     write_page(OUTPUT_DIR / "index.html", base_page("Free AI Deals", "AI 免费额度与开源工具聚合站", "/", home))
-    sitemap.append({"path": "/", "lastmod": datetime.now(timezone.utc).isoformat(), "index": True})
+    sitemap.append({"path": "/", "url": absolute_url("/"), "lastmod": datetime.now(timezone.utc).isoformat(), "index": True})
     (OUTPUT_DIR / "sitemap.json").write_text(
-        json.dumps({"base_url": BASE_URL, "pages": sitemap}, ensure_ascii=False, indent=2),
+        json.dumps({"base_url": BASE_URL, "base_path": BASE_PATH, "pages": sitemap}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     print(f"已生成 {len(tools)} 个单工具页、聚合页和 sitemap 清单。")
