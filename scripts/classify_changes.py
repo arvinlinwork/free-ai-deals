@@ -65,9 +65,12 @@ def classify_one(old: dict | None, new: dict) -> tuple[str, list[str]]:
         if old.get(field) != new.get(field):
             reasons.append(f"关键字段 {field} 发生变化。")
 
+    old_offer_text = json.dumps(old.get("free_offer", {}), ensure_ascii=False)
     new_offer_text = json.dumps(new.get("free_offer", {}), ensure_ascii=False)
-    if "人工复核" in new_offer_text or "manual_review" in new_offer_text:
-        reasons.append("数据源标记为人工复核，不能自动合并。")
+    old_review = "人工复核" in old_offer_text or "manual_review" in old_offer_text
+    new_review = "人工复核" in new_offer_text or "manual_review" in new_offer_text
+    if new_review and not old_review:
+        reasons.append("数据源新增人工复核标记，不能自动合并。")
 
     if reasons:
         return "needs_review", reasons
