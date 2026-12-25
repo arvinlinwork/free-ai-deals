@@ -30,10 +30,10 @@
   "status": "free_now",
   "source": {
     "url": "https://github.com/ollama/ollama",
-    "checked_at": "2026-12-24T11:04:26+08:00",
+    "checked_at": "2026-12-25T09:04:16+08:00",
     "parser_id": "ollama_github_v1"
   },
-  "last_verified_at": "2026-12-24T11:04:26+08:00",
+  "last_verified_at": "2026-12-25T09:04:16+08:00",
   "confidence": 0.85,
   "seo": {
     "title": "Ollama 项目信息",

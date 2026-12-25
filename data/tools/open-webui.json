@@ -30,10 +30,10 @@
   "status": "free_now",
   "source": {
     "url": "https://github.com/open-webui/open-webui",
-    "checked_at": "2026-12-24T11:04:27+08:00",
+    "checked_at": "2026-12-25T09:04:17+08:00",
     "parser_id": "open_webui_github_v1"
   },
-  "last_verified_at": "2026-12-24T11:04:27+08:00",
+  "last_verified_at": "2026-12-25T09:04:17+08:00",
   "confidence": 0.55,
   "seo": {
     "title": "Open WebUI 项目信息",

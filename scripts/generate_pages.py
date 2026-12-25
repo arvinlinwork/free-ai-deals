@@ -26,6 +26,26 @@ AGGREGATES = [
 MIN_ITEMS_NOINDEX = 3
 MIN_COMPARE_ITEMS = 5
 
+CSS = """
+:root { color-scheme: light; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; max-width: 960px; margin: 0 auto; padding: 24px 18px; line-height: 1.7; color: #1f2328; }
+nav { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 24px; padding: 12px 0; border-bottom: 1px solid #e6e8eb; }
+nav a, footer a { color: #0f62fe; text-decoration: none; }
+h1, h2 { line-height: 1.3; }
+.card, .offer-card, .slot { border: 1px solid #e6e8eb; border-radius: 14px; padding: 18px; margin: 18px 0; }
+.slot { background: #fafafa; color: #57606a; }
+.meta { color: #57606a; }
+ul, ol { padding-left: 22px; }
+footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid #e6e8eb; color: #57606a; }
+"""
+
+NAV_ITEMS = [
+    ("/", "首页"),
+    ("/free-now/", "当前可免费"),
+    ("/limited/", "限免"),
+    ("/new/", "新收录"),
+]
+
 
 def esc(value: object) -> str:
     return html.escape(str(value if value is not None else ""), quote=True)
@@ -41,16 +61,67 @@ def absolute_url(path: str) -> str:
 
 def write_page(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(content, encoding="utf-")
+    path.write_text(content, encoding="utf-8")
 
 
-def tool_card(tool: dict) -> str:
+def nav_html() -> str:
+    links = "".join(
+        f'<a href="{site_url(path)}">{esc(label)}</a>' for path, label in NAV_ITEMS
+    )
+    return f"<nav>{links}</nav>"
+
+
+def footer_html() -> str:
+    return """
+<footer>
+  <p>本站由标准化 JSON 自动生成；联盟或引流链接可能带来佣金，不影响你的价格。工具额度、价格和许可证以官方页面为准。</p>
+</footer>
+"""
+
+
+def subscription_slot() -> str:
+    return """
+<section class="slot">
+  <h2>订阅 AI 工具更新</h2>
+  <p>邮件收集入口待接入第三方服务；服务接入前，本站不在页面内保存邮箱地址。</p>
+</section>
+"""
+
+
+def promo_slot() -> str:
+    return """
+<section class="slot">
+  <h2>推广位</h2>
+  <p>正式合作或付费推广位将在形成流量基线后开放；当前不展示未核验广告或合作承诺。</p>
+</section>
+"""
+
+
+def summary_card(tool: dict) -> str:
+    offer = tool.get("free_offer", {})
+    quota = offer.get("quota_value")
+    quota_text = "额度以官网为准" if quota is None else f"额度：{quota} {offer.get('quota_unit', '')}"
+    description = tool.get("short_description", "")
+    summary = description[:100] + "…" if len(description) > 100 else description
+    return f"""
+<article class="card">
+  <h2><a href="{site_url(f'/tools/{esc(tool['slug'])}/')}">{esc(tool['name'])}</a></h2>
+  <p class="meta">{esc(tool['category'])} · {esc(tool['status'])}</p>
+  <p>{esc(quota_text)}</p>
+  <p>{esc(summary)}</p>
+  <a href="{site_url(f'/tools/{esc(tool['slug'])}/')}">查看工具详情</a>
+</article>
+"""
+
+
+def tool_card(tool: dict, tools_by_slug: dict[str, dict] | None = None) -> str:
+    tools_by_slug = tools_by_slug or {}
     offer = tool.get("free_Offer", tool.get("free_offer", {}))
     quota = offer.get("quota_value")
     quota_text = "以官网为准" if quota is None else f"{quota} {offer.get('quota_unit', '')}"
     steps = "".join(f"<li>{esc(step)}</li>" for step in tool.get("claim_steps", []))
     alternatives = "".join(
-        f"<li><a href=\"{site_url(f'/tools/{esc(a)}/')}\">{esc(a)}</a></li>"
+        f"<li><a href=\"{site_url(f'/tools/{esc(a)}/')}\">{esc(tools_by_slug.get(a, {}).get('name', a))}</a></li>"
         for a in tool.get("alternatives", [])
     )
     return f"""
@@ -74,7 +145,9 @@ def tool_card(tool: dict) -> str:
   <ul>{alternatives}</ul>
   <p class="disclosure">{esc(tool.get('disclosure', ''))}</p>
   <p>最后核验：{esc(tool.get('last_verified_at', ''))}</p>
+  <p>来源：<a href="{esc(tool.get('source', {}).get('website', tool.get('source', {}).get('url', '')))}" rel="nofollow">{esc(tool.get('source', {}).get('url', ''))}</a></p>
 </article>
+{subscription_slot()}
 """
 
 
@@ -82,7 +155,7 @@ def base_page(title: str, description: str, canonical: str, body: str, noindex: 
     robots = '<meta name="robots" content="noindex, follow">' if noindex else ""
     ld = ""
     if json_ld:
-        ld = f'<script type="application/ld+json">{html.escape(json.dumps(json_ld, ensure_ascii=False))}</script>'
+        ld = f'<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>'
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -91,14 +164,15 @@ def base_page(title: str, description: str, canonical: str, body: str, noindex: 
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
   <link rel="canonical" href="{absolute_url(canonical)}">
+  <style>{CSS}</style>
   {robots}
   {ld}
 </head>
-<body>{body}</body>
+<body>{nav_html()}{body}{footer_html()}</body>
 </html>"""
 
 
-def generate_tool_page(tool: dict) -> None:
+def generate_tool_page(tool: dict, tools_by_slug: dict[str, dict]) -> None:
     path = OUTPUT_DIR / "tools" / tool["slug"] / "index.html"
     offer = tool.get("free_offer", {})
     json_ld = {
@@ -107,25 +181,23 @@ def generate_tool_page(tool: dict) -> None:
         "name": tool["name"],
         "offers": {"@type": "Offer", "price": str(tool["pricing"].get("paid_from") or "0"), "priceCurrency": tool["pricing"].get("currency", "unknown")},
     }
-    write_page(path, base_page(tool["seo"]["title"], tool["seo"]["description"], f"/tools/{tool['slug']}/", tool_card(tool), json_ld=json_ld))
+    write_page(path, base_page(tool["seo"]["title"], tool["seo"]["description"], f"/tools/{tool['slug']}/", tool_card(tool, tools_by_slug), json_ld=json_ld))
 
 
 def aggregate_body(title: str, tools: list[dict]) -> str:
-    items = "".join(
-        f"<li><a href=\"{site_url(f'/tools/{esc(t['slug'])}/')}\">{esc(t['name'])}</a><span> · {esc(t['category'])} · {esc(t['status'])}</span></li>"
-        for t in tools
-    )
+    cards = "".join(summary_card(tool) for tool in tools)
     compare_note = "" if len(tools) >= MIN_COMPARE_ITEMS else "<p>工具不足 5 个，暂不生成对比榜单页。</p>"
-    return f"<h1>{esc(title)}</h1><ul>{items}</ul>{compare_note}"
+    return f"<h1>{esc(title)}</h1>{cards}{compare_note}{subscription_slot()}"
 
 
 def main() -> None:
     tools = [json.loads(p.read_text(encoding="utf-8")) for p in DATA_DIR.glob("*.json")]
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
+    tools_by_slug = {tool["slug"]: tool for tool in tools}
     sitemap: list[dict] = []
     for tool in tools:
-        generate_tool_page(tool)
+        generate_tool_page(tool, tools_by_slug)
         path = f"/tools/{tool['slug']}/"
         sitemap.append({
             "path": path,
@@ -153,9 +225,19 @@ def main() -> None:
             path = f"/category/{slug}/"
             sitemap.append({"path": path, "url": absolute_url(path), "lastmod": datetime.now(timezone.utc).isoformat(), "index": True})
 
-    home = "<h1>Free AI Deals</h1><p>本地静态站构建示例。</p>"
+    home_cards = "".join(summary_card(tool) for tool in tools)
+    home = f"""
+<h1>Free AI Deals：AI 免费额度与开源工具聚合</h1>
+<p>本站收录已核验来源的 AI 免费额度、免费计划和自托管工具；额度、价格、链接与许可证以官方页面为准。</p>
+<p class="meta">当前收录 {len(tools)} 个工具。</p>
+{home_cards}
+{promo_slot()}
+{subscription_slot()}
+"""
     write_page(OUTPUT_DIR / "index.html", base_page("Free AI Deals", "AI 免费额度与开源工具聚合站", "/", home))
     sitemap.append({"path": "/", "url": absolute_url("/"), "lastmod": datetime.now(timezone.utc).isoformat(), "index": True})
+    robots = f"User-agent: *\nAllow: /\nSitemap: {absolute_url('/sitemap.json')}\n"
+    write_page(OUTPUT_DIR / "robots.txt", robots)
     (OUTPUT_DIR / "sitemap.json").write_text(
         json.dumps({"base_url": BASE_URL, "base_path": BASE_PATH, "pages": sitemap}, ensure_ascii=False, indent=2),
         encoding="utf-8",

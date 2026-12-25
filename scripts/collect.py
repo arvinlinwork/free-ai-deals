@@ -91,7 +91,7 @@ def parse_openrouter() -> dict:
         "name": "OpenRouter",
         "category": "API聚合",
         "category_slug": "api-aggregator",
-        "tags": ["免费模型", "API", "开发者"],
+        "tags": ["免费模型", "API", "开发者", "开发者工具"],
         "website": "https://openrouter.ai",
         "affiliate_url": "https://openrouter.ai/pricing",
         "free_offer": {
