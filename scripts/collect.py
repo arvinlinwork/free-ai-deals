@@ -93,7 +93,6 @@ def parse_openrouter() -> dict:
         "category_slug": "api-aggregator",
         "tags": ["免费模型", "API", "开发者", "开发者工具"],
         "website": "https://openrouter.ai",
-        "affiliate_url": "https://openrouter.ai/pricing",
         "free_offer": {
             "offer_type": "free_tier",
             "quota_value": quota,
@@ -120,7 +119,6 @@ def parse_openrouter() -> dict:
             "如需 API 调用，在账号内创建并使用同一个 API Key",
         ],
         "alternatives": ["ollama", "open-webui"],
-        "disclosure": "本页可能包含联盟或引流链接，点击后我们可能获得佣金，不影响你的价格；当前示例未填写私人推广标识。",
     }
 
 
@@ -168,7 +166,6 @@ def parse_github_project(
         "category_slug": category_slug,
         "tags": tags,
         "website": repo_url,
-        "affiliate_url": repo_url,
         "free_offer": {
             "offer_type": "open_source_free",
             "quota_value": None,
@@ -192,7 +189,6 @@ def parse_github_project(
             "按文档连接对应模型或兼容 API 后端",
         ],
         "alternatives": ["openrouter", "open-webui" if slug == "ollama" else "ollama"],
-        "disclosure": "本页为开源/自托管项目信息整理，不包含私人推广佣金；许可证限制以官方仓库文件为准。",
     }
 
 
@@ -227,7 +223,6 @@ def parse_open_webui() -> dict:
         confidence=0.55,
     )
     project["free_offer"]["eligibility"] += "；多许可证与品牌保留条款需人工复核，不视为宽松开源许可"
-    project["disclosure"] = "本页仅整理 Open WebUI 的自托管部署信息；许可证、再分发条件和品牌保留限制以官方 LICENSE/LICENSE_NOTICE 为准，上线前需完成人工合规复核。"
     return project
 
 

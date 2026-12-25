@@ -88,13 +88,14 @@ def subscription_slot() -> str:
 """
 
 
-def promo_slot() -> str:
-    return """
-<section class="slot">
-  <h2>推广位</h2>
-  <p>正式合作或付费推广位将在形成流量基线后开放；当前不展示未核验广告或合作承诺。</p>
-</section>
-"""
+def disclosure_html(tool: dict) -> str:
+    disclosure = str(tool.get("disclosure", "")).strip()
+    if not disclosure:
+        return ""
+    forbidden = ("佣金", "联盟", "引流", "推广", "广告", "合作承诺", "CPS", "affiliate", "sponsored")
+    if any(word.lower() in disclosure.lower() for word in forbidden):
+        return ""
+    return f'<p class="disclosure">{esc(disclosure)}</p>'
 
 
 def summary_card(tool: dict) -> str:
@@ -132,7 +133,7 @@ def tool_card(tool: dict, tools_by_slug: dict[str, dict] | None = None) -> str:
     <p>免费额度：{esc(quota_text)}</p>
     <p>重置周期：{esc(offer.get('reset_cycle', 'unknown'))}</p>
     <p>适用条件：{esc(offer.get('eligibility', ''))}</p>
-    <a href="{esc(offer.get('claim_url', tool['website']))}" rel="sponsored nofollow noopener" target="_blank">查看入口</a>
+    <a href="{esc(offer.get('claim_url', tool['website']))}" rel="nofollow noopener" target="_blank">查看入口</a>
   </section>
   <h2>怎么领取</h2>
   <ol>{steps}</ol>
@@ -143,7 +144,7 @@ def tool_card(tool: dict, tools_by_slug: dict[str, dict] | None = None) -> str:
   <p>{esc(tool.get('short_description', ''))}</p>
   <h2>替代工具</h2>
   <ul>{alternatives}</ul>
-  <p class="disclosure">{esc(tool.get('disclosure', ''))}</p>
+  {disclosure_html(tool)}
   <p>最后核验：{esc(tool.get('last_verified_at', ''))}</p>
   <p>来源：<a href="{esc(tool.get('source', {}).get('website', tool.get('source', {}).get('url', '')))}" rel="nofollow">{esc(tool.get('source', {}).get('url', ''))}</a></p>
 </article>
@@ -231,7 +232,6 @@ def main() -> None:
 <p>本站收录已核验来源的 AI 免费额度、免费计划和自托管工具；额度、价格、链接与许可证以官方页面为准。</p>
 <p class="meta">当前收录 {len(tools)} 个工具。</p>
 {home_cards}
-{promo_slot()}
 {subscription_slot()}
 """
     write_page(OUTPUT_DIR / "index.html", base_page("Free AI Deals", "AI 免费额度与开源工具聚合站", "/", home))

@@ -11,7 +11,6 @@
     "本地AI"
   ],
   "website": "https://github.com/open-webui/open-webui",
-  "affiliate_url": "https://github.com/open-webui/open-webui",
   "free_offer": {
     "offer_type": "open_source_free",
     "quota_value": null,
@@ -30,10 +29,10 @@
   "status": "free_now",
   "source": {
     "url": "https://github.com/open-webui/open-webui",
-    "checked_at": "2026-12-25T09:04:17+08:00",
+    "checked_at": "2026-12-25T09:44:47+08:00",
     "parser_id": "open_webui_github_v1"
   },
-  "last_verified_at": "2026-12-25T09:04:17+08:00",
+  "last_verified_at": "2026-12-25T09:44:47+08:00",
   "confidence": 0.55,
   "seo": {
     "title": "Open WebUI 项目信息",
@@ -48,6 +47,5 @@
   "alternatives": [
     "openrouter",
     "ollama"
-  ],
-  "disclosure": "本页仅整理 Open WebUI 的自托管部署信息；许可证、再分发条件和品牌保留限制以官方 LICENSE/LICENSE_NOTICE 为准，上线前需完成人工合规复核。"
+  ]
 }
