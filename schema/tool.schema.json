@@ -9,7 +9,6 @@
     "name",
     "category",
     "website",
-    "affiliate_url",
     "free_offer",
     "pricing",
     "status",
@@ -17,8 +16,7 @@
     "last_verified_at",
     "seo",
     "short_description",
-    "claim_steps",
-    "disclosure"
+    "claim_steps"
   ],
   "properties": {
     "schema_version": { "type": "string", "const": "1.0" },
@@ -32,7 +30,6 @@
       "items": { "type": "string" }
     },
     "website": { "type": "string", "format": "uri" },
-    "affiliate_url": { "type": "string", "format": "uri" },
     "free_offer": {
       "type": "object",
       "required": ["offer_type", "quota_unit", "claim_url"],
@@ -100,7 +97,6 @@
     "alternatives": {
       "type": "array",
       "items": { "type": "string" }
-    },
-    "disclosure": { "type": "string", "minLength": 10 }
+    }
   }
 }

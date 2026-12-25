@@ -5,7 +5,7 @@
     python scripts/validate.py data/tools [--check-urls]
 
 - 默认只做本地结构化校验，适合 CI 快速闸门。
-- 加 --check-urls 时检查 website、claim_url、source.url、affiliate_url 的可达性；
+- 加 --check-urls 时检查 website、claim_url、source.url 的可达性；
   网络不可用或超时不会伪造成功。
 - 校验失败时退出码非 0；自动合并判断应在全部硬性校验通过后再进行。
 """
@@ -76,9 +76,8 @@ def validate_tool(
 
     required = [
         "schema_version", "id", "slug", "name", "category", "website",
-        "affiliate_url", "free_offer", "pricing", "status", "source",
+        "free_offer", "pricing", "status", "source",
         "last_verified_at", "seo", "short_description", "claim_steps",
-        "disclosure",
     ]
     for field in required:
         if field not in data:
@@ -96,7 +95,7 @@ def validate_tool(
         errors.append(f"{path}: website 重复：{site}")
     seen_sites.add(site)
 
-    url_fields = ("website", "affiliate_url", "free_offer.claim_url", "source.url")
+    url_fields = ("website", "free_offer.claim_url", "source.url")
     for url_field in url_fields:
         value = get_nested(data, url_field)
         if not value:
@@ -126,10 +125,6 @@ def validate_tool(
         errors.append(f"{path}: short_description 长度应在 120-500 字，当前 {len(desc)}")
     if any(claim in desc for claim in ABSOLUTE_CLAIMS):
         errors.append(f"{path}: short_description 包含无来源绝对化表述")
-
-    disclosure = data.get("disclosure", "")
-    if isinstance(disclosure, str) and len(disclosure) < 10:
-        errors.append(f"{path}: disclosure 过短")
 
     source = data.get("source", {})
     checked_at = source.get("checked_at")

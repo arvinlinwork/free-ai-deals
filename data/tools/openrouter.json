@@ -12,7 +12,6 @@
     "开发者工具"
   ],
   "website": "https://openrouter.ai",
-  "affiliate_url": "https://openrouter.ai/pricing",
   "free_offer": {
     "offer_type": "free_tier",
     "quota_value": 50,
@@ -31,10 +30,10 @@
   "status": "free_now",
   "source": {
     "url": "https://openrouter.ai/pricing",
-    "checked_at": "2026-12-25T09:04:15+08:00",
+    "checked_at": "2026-12-25T09:44:46+08:00",
     "parser_id": "openrouter_pricing_v1"
   },
-  "last_verified_at": "2026-12-25T09:04:15+08:00",
+  "last_verified_at": "2026-12-25T09:44:46+08:00",
   "confidence": 0.9,
   "seo": {
     "title": "OpenRouter 免费模型与 API 额度查看",
@@ -49,6 +48,5 @@
   "alternatives": [
     "ollama",
     "open-webui"
-  ],
-  "disclosure": "本页可能包含联盟或引流链接，点击后我们可能获得佣金，不影响你的价格；当前示例未填写私人推广标识。"
+  ]
 }

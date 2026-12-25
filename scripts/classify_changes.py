@@ -23,11 +23,10 @@ PRICE_CHANGE_LIMIT = 0.20
 REVIEW_FIELDS = {"id", "slug", "name", "category", "website", "status"}
 REVIEW_NESTED_FIELDS = {
     "free_offer.claim_url": "兑换链接",
-    "affiliate_url": "引流链接",
 }
 KEY_DIFF_FIELDS = {
     "name", "status", "quota_value", "quota_unit", "paid_from",
-    "currency", "expires_at", "claim_url", "affiliate_url",
+    "currency", "expires_at", "claim_url",
 }
 
 
@@ -108,7 +107,6 @@ def build_diff(old: dict | None, new: dict) -> dict[str, Any]:
         "currency": old.get("pricing", {}).get("currency"),
         "expires_at": old.get("free_offer", {}).get("expires_at"),
         "claim_url": old.get("free_offer", {}).get("claim_url"),
-        "affiliate_url": old.get("affiliate_url"),
     }
     flat_new = {
         "name": new.get("name"),
@@ -119,7 +117,6 @@ def build_diff(old: dict | None, new: dict) -> dict[str, Any]:
         "currency": new.get("pricing", {}).get("currency"),
         "expires_at": new.get("free_offer", {}).get("expires_at"),
         "claim_url": new.get("free_offer", {}).get("claim_url"),
-        "affiliate_url": new.get("affiliate_url"),
     }
     for key in KEY_DIFF_FIELDS:
         if flat_old.get(key) != flat_new.get(key):
