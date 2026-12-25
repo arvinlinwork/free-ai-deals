@@ -3,8 +3,8 @@
   "id": "ollama",
   "slug": "ollama",
   "name": "Ollama",
-  "category": "本地模型运行",
-  "category_slug": "local-models",
+  "category": "本地推理",
+  "category_slug": "local-inference",
   "tags": [
     "开源",
     "本地部署",
@@ -29,10 +29,10 @@
   "status": "free_now",
   "source": {
     "url": "https://github.com/ollama/ollama",
-    "checked_at": "2026-12-25T09:44:47+08:00",
+    "checked_at": "2026-12-25T10:09:06+08:00",
     "parser_id": "ollama_github_v1"
   },
-  "last_verified_at": "2026-12-25T09:44:47+08:00",
+  "last_verified_at": "2026-12-25T10:09:06+08:00",
   "confidence": 0.85,
   "seo": {
     "title": "Ollama 项目信息",
@@ -45,7 +45,7 @@
     "按文档连接对应模型或兼容 API 后端"
   ],
   "alternatives": [
-    "openrouter",
-    "open-webui"
+    "llama-cpp",
+    "localai"
   ]
 }

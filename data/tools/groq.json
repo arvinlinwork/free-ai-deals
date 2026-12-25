@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "id": "groq",
+  "slug": "groq",
+  "name": "Groq",
+  "category": "API 与开发者",
+  "category_slug": "api-developers",
+  "tags": [
+    "API",
+    "开发者",
+    "推理服务"
+  ],
+  "website": "https://groq.com",
+  "free_offer": {
+    "offer_type": "free_tier",
+    "quota_value": null,
+    "quota_unit": "unknown",
+    "reset_cycle": "unknown",
+    "eligibility": "开发者可免费开始；免费速率限制、模型范围和计费以官方控制台为准",
+    "expires_at": null,
+    "claim_url": "https://groq.com/pricing",
+    "notes": "定价页列出模型输入/输出 Token 价格，并提供免费开始入口；本站未记录具体每日免费额度。"
+  },
+  "pricing": {
+    "free_plan": true,
+    "paid_from": null,
+    "currency": "unknown"
+  },
+  "status": "free_now",
+  "source": {
+    "url": "https://groq.com/pricing",
+    "checked_at": "2026-12-25T10:09:16+08:00",
+    "parser_id": "groq_pricing_v1"
+  },
+  "confidence": 0.7,
+  "seo": {
+    "title": "Groq 开发者 API 价格与免费入口",
+    "description": "Groq 提供高速推理模型 API，定价页列出 Token 单价；免费额度与限制以官方控制台为准。"
+  },
+  "short_description": "Groq 面向开发者提供高速推理服务和模型 API，官方定价页列出多款模型的输入、输出 Token 价格，并提供免费开始入口。适合原型验证、脚本调用和小流量测试；免费额度、速率限制、可用模型和地区限制需要在官方控制台或文档内核对，API 用量超出免费范围后可能产生计费，具体单价以定价页为准。",
+  "claim_steps": [
+    "打开 Groq 官方定价页查看模型 Token 单价",
+    "进入控制台注册开发者账户并创建 API Key",
+    "在文档或控制台核对速率限制、模型范围和计费规则"
+  ],
+  "alternatives": [
+    "openrouter",
+    "localai"
+  ],
+  "last_verified_at": "2026-12-25T10:09:16+08:00"
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "id": "huggingchat",
+  "slug": "huggingchat",
+  "name": "HuggingChat",
+  "category": "聊天助手",
+  "category_slug": "chat-assistants",
+  "tags": [
+    "开源模型",
+    "网页对话",
+    "模型体验"
+  ],
+  "website": "https://huggingface.co/chat",
+  "free_offer": {
+    "offer_type": "free_tier",
+    "quota_value": null,
+    "quota_unit": "unknown",
+    "reset_cycle": "unknown",
+    "eligibility": "免费账户；基于开源模型的网页对话",
+    "expires_at": null,
+    "claim_url": "https://huggingface.co/chat",
+    "notes": "页面说明由开源 AI 模型驱动，可自动选择模型或直接选择可用开源模型；具体模型与额度以官方页面为准。"
+  },
+  "pricing": {
+    "free_plan": true,
+    "paid_from": null,
+    "currency": "unknown"
+  },
+  "status": "free_now",
+  "source": {
+    "url": "https://huggingface.co/chat",
+    "checked_at": "2026-12-25T10:09:17+08:00",
+    "parser_id": "huggingchat_chat_v1"
+  },
+  "confidence": 0.7,
+  "seo": {
+    "title": "HuggingChat 开源模型网页对话",
+    "description": "HuggingChat 基于开源 AI 模型提供网页对话，可自动选择模型或手动选择可用模型。"
+  },
+  "short_description": "HuggingChat 是 Hugging Face 提供的网页对话应用，基于开源 AI 模型运行。用户可使用自动模型选择，也可以从可用开源模型中直接选择适合任务的模型进行对话。适合体验开源模型、比较不同模型回答和快速试写内容；模型可用性、上下文长度、联网或插件能力会随平台更新，使用前应以官方聊天页和模型说明为准。",
+  "claim_steps": [
+    "打开 HuggingChat 官方聊天页",
+    "选择自动模型或可用开源模型",
+    "在对话前查看模型说明和页面内限制"
+  ],
+  "alternatives": [
+    "claude",
+    "librechat"
+  ],
+  "last_verified_at": "2026-12-25T10:09:17+08:00"
+}

@@ -2,11 +2,11 @@
 
 ## 已完成
 
-- [x] 3 个真实数据源 JSON 已由 `scripts/collect.py` 产出。
-- [x] `scripts/validate.py data/tools` 本地结构化校验通过。
-- [x] `scripts/classify_changes.py` 已完成真实 PR 闸门验证；未变化的人工复核源不单独阻断常规 PR。
-- [x] `scripts/generate_pages.py` 生成单工具页、聚合页、分类页、订阅入口占位和 sitemap。
-- [x] noindex 页面未进入 sitemap；少于 5 个工具未生成对比榜单页。
+- [x] 10 个真实数据源 JSON 已由 `scripts/collect.py` 产出。
+- [x] `scripts/validate.py data/tools --check-urls` 本地结构化校验与链接可达性校验通过。
+- [x] `scripts/classify_changes.py` 已完成真实 PR 闸门验证；新增工具和分类调整进入人工复核。
+- [x] `scripts/generate_pages.py` 生成单工具页、聚合页、分类页、分类总览、榜单/对比清单、订阅入口占位和 sitemap。
+- [x] noindex 页面未进入 sitemap；达到 5 个工具后生成榜单/对比清单。
 - [x] Open WebUI LICENSE/LICENSE_NOTICE 已人工复核，置信度调整为 0.55。
 - [x] GitHub 远程仓库已创建，main 分支已推送。
 - [x] Actions 工作流权限已设为写权限。
@@ -25,13 +25,11 @@
 
 1. push 后观察 Actions：采集、校验、分级、生成、部署。
 2. 访问首页：`https://arvinlinwork.github.io/free-ai-deals/`。
-3. 访问 3 个单工具页：
-   - `/free-ai-deals/tools/openrouter/`
-   - `/free-ai-deals/tools/ollama/`
-   - `/free-ai-deals/tools/open-webui/`
-4. 访问聚合页：`/free-ai-deals/free-now/`。
-5. 逐页核对名称、额度、canonical、SEO 标题/描述、claim URL、最后核验时间、JSON-LD。
-6. 确认 sitemap 使用正式域名，且 noindex 页面未进入 sitemap。
+3. 访问分类总览：`/free-ai-deals/categories/`。
+4. 访问榜单/对比清单：`/free-ai-deals/compare/`。
+5. 访问当前可免费聚合页：`/free-ai-deals/free-now/`。
+6. 抽查 10 个单工具页，核对名称、额度、canonical、SEO 标题/描述、claim URL、最后核验时间、JSON-LD。
+7. 确认 sitemap 使用正式域名，且 noindex 页面未进入 sitemap。
 
 ## 后续可选迁移到 Cloudflare Pages
 

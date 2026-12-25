@@ -3,8 +3,8 @@
   "id": "open-webui",
   "slug": "open-webui",
   "name": "Open WebUI",
-  "category": "自托管界面",
-  "category_slug": "self-hosted-ui",
+  "category": "自托管应用",
+  "category_slug": "self-hosted-apps",
   "tags": [
     "自托管",
     "开源界面",
@@ -29,10 +29,10 @@
   "status": "free_now",
   "source": {
     "url": "https://github.com/open-webui/open-webui",
-    "checked_at": "2026-12-25T09:44:47+08:00",
+    "checked_at": "2026-12-25T10:09:07+08:00",
     "parser_id": "open_webui_github_v1"
   },
-  "last_verified_at": "2026-12-25T09:44:47+08:00",
+  "last_verified_at": "2026-12-25T10:09:07+08:00",
   "confidence": 0.55,
   "seo": {
     "title": "Open WebUI 项目信息",
@@ -45,7 +45,7 @@
     "按文档连接对应模型或兼容 API 后端"
   ],
   "alternatives": [
-    "openrouter",
-    "ollama"
+    "librechat",
+    "anything-llm"
   ]
 }

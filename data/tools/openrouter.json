@@ -3,8 +3,8 @@
   "id": "openrouter",
   "slug": "openrouter",
   "name": "OpenRouter",
-  "category": "API聚合",
-  "category_slug": "api-aggregator",
+  "category": "API 与开发者",
+  "category_slug": "api-developers",
   "tags": [
     "免费模型",
     "API",
@@ -30,10 +30,10 @@
   "status": "free_now",
   "source": {
     "url": "https://openrouter.ai/pricing",
-    "checked_at": "2026-12-25T09:44:46+08:00",
+    "checked_at": "2026-12-25T10:09:05+08:00",
     "parser_id": "openrouter_pricing_v1"
   },
-  "last_verified_at": "2026-12-25T09:44:46+08:00",
+  "last_verified_at": "2026-12-25T10:09:05+08:00",
   "confidence": 0.9,
   "seo": {
     "title": "OpenRouter 免费模型与 API 额度查看",
@@ -46,7 +46,7 @@
     "如需 API 调用，在账号内创建并使用同一个 API Key"
   ],
   "alternatives": [
-    "ollama",
-    "open-webui"
+    "groq",
+    "localai"
   ]
 }

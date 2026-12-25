@@ -1,6 +1,6 @@
-# Free AI Deals 初版
+# Free AI Deals：AI 免费额度与开源工具聚合站
 
-基于 DeepSeek《副业》问答结论搭建的垂直 AI 免费额度/福利聚合静态 SEO 站骨架。
+基于 DeepSeek《副业》问答结论搭建的垂直 AI 免费额度、免费计划和开源自托管工具聚合静态 SEO 站。
 
 ## 路线定稿
 
@@ -28,9 +28,10 @@ free-ai-deals/
 ## 数据原则
 
 - 额度、价格、链接、状态必须结构化；AI 只写短说明，不编造额度。
-- 单工具页：卡片 + 200–500 字短说明。
+- 单工具页：卡片 + 120–500 字短说明。
 - 聚合页：同一份 JSON 按类别、限免、新收录、榜单维度生成。
 - 聚合页少于 3 个工具时 noindex；少于 5 个不生成对比榜单页。
+- 当前收录 10 个工具，覆盖聊天助手、API 与开发者、本地推理、自托管应用 4 个分类。
 
 ## 本地校验
 
@@ -87,23 +88,35 @@ python scripts/classify_changes.py --old-dir old/ --new-dir data/tools
 
 ## 当前进度
 
-- 任务 3：本地采集 → 校验 → 分级 → 静态页生成 → 本地访问闭环已跑通，记录见 `logs/task3-local-run-2026-12-24.md`。
-- 任务 4A：远程 GitHub 仓库、GitHub Actions 构建部署和 GitHub Pages 线上闭环已跑通，记录见 `logs/task4a-deployment-2026-12-24.md`。
-- 任务 4B：常规小变动、新增工具、额度超阈值、链接风险四类真实 PR 闸门已验证；PR-1、PR-5 常规变更合并，PR-2 至 PR-4 按预期人工复核后关闭；`main` 已开启并要求 `pr-gate` 状态检查，记录见 `logs/task4b-pr-gate-2026-12-24.md`。
-- 本地结构化校验与 URL 可达性校验均已通过；首页、工具详情页、聚合页、分类页和订阅入口占位已生成。
+- 早期闭环：本地采集 → 校验 → 分级 → 静态页生成 → GitHub 仓库 → GitHub Pages 部署已跑通，历史记录见 `logs/` 目录。
+- 当前收录 10 个已核验工具：Claude、HuggingChat、OpenRouter、Groq、Ollama、llama.cpp、LocalAI、Open WebUI、LibreChat、AnythingLLM。
+- 页面已包含首页、分类总览、4 个分类页、榜单/对比清单、单工具详情页和当前可免费聚合页。
+- 新增工具与既有分类调整按 PR 分级规则进入人工复核；本地结构化校验与 URL 可达性校验已通过。
+- 流量路径评估见 `logs/traffic-paths-2026-12-25.md`，优先方向为 SEO 基础、开发者社区分发、中文问答内容复用和订阅回访。
 
 ## 线上地址
 
 - 首页：https://arvinlinwork.github.io/free-ai-deals/
+- 分类总览：https://arvinlinwork.github.io/free-ai-deals/categories/
+- 榜单清单：https://arvinlinwork.github.io/free-ai-deals/compare/
+- 当前可免费聚合页：https://arvinlinwork.github.io/free-ai-deals/free-now/
 - 工具页：
+  - https://arvinlinwork.github.io/free-ai-deals/tools/claude/
+  - https://arvinlinwork.github.io/free-ai-deals/tools/huggingchat/
   - https://arvinlinwork.github.io/free-ai-deals/tools/openrouter/
+  - https://arvinlinwork.github.io/free-ai-deals/tools/groq/
   - https://arvinlinwork.github.io/free-ai-deals/tools/ollama/
+  - https://arvinlinwork.github.io/free-ai-deals/tools/llama-cpp/
+  - https://arvinlinwork.github.io/free-ai-deals/tools/localai/
   - https://arvinlinwork.github.io/free-ai-deals/tools/open-webui/
-- 聚合页：https://arvinlinwork.github.io/free-ai-deals/free-now/
+  - https://arvinlinwork.github.io/free-ai-deals/tools/librechat/
+  - https://arvinlinwork.github.io/free-ai-deals/tools/anything-llm/
 - Sitemap：https://arvinlinwork.github.io/free-ai-deals/sitemap.json
 
 ## 后续优先级
 
-- 正式收录前把 URL 可达性检查接入定时巡检；当前本地已支持 `validate.py data/tools --check-urls`。
-- 保留 Cloudflare Pages 迁移选项；当前线上托管在 GitHub Pages。
+- 补充部署指南、FAQ、对比表格和工具替代清单，提升页面深度与长尾覆盖。
+- 把 URL 可达性检查接入定时巡检；当前本地已支持 `validate.py data/tools --check-urls`。
+- 接入轻量访问统计和邮件订阅后，按真实访问数据调整 SEO 与内容分发方向。
+- 保留 Cloudflare Pages 或正式域名迁移选项；当前线上托管在 GitHub Pages。
 - Open WebUI 许可证、品牌保留和再分发限制需由具备法律判断能力的人员最终复核。
