@@ -26,6 +26,32 @@ AGGREGATES = [
 MIN_ITEMS_NOINDEX = 3
 MIN_COMPARE_ITEMS = 5
 
+STATUS_LABELS = {
+    "free_now": "可免费使用",
+    "limited": "限免",
+    "new": "新收录",
+    "expired": "已结束",
+    "paid_only": "仅付费",
+    "unknown": "以官方为准",
+}
+
+RESET_LABELS = {
+    "daily": "每日",
+    "monthly": "每月",
+    "one_time": "一次性",
+    "unknown": "以官方为准",
+}
+
+UNIT_LABELS = {
+    "credits": "积分",
+    "requests": "次",
+    "tokens": "调用额度",
+    "images": "图片",
+    "days": "天",
+    "seats": "席位",
+    "unknown": "以官方为准",
+}
+
 CSS = """
 :root { color-scheme: light; }
 body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; max-width: 960px; margin: 0 auto; padding: 24px 18px; line-height: 1.7; color: #1f2328; }
@@ -54,6 +80,14 @@ NAV_ITEMS = [
 
 def esc(value: object) -> str:
     return html.escape(str(value if value is not None else ""), quote=True)
+
+
+def label(mapping: dict[str, str], value: object) -> str:
+    return mapping.get(str(value), "以官方为准")
+
+
+def status_label(tool: dict) -> str:
+    return label(STATUS_LABELS, tool.get("status"))
 
 
 def site_url(path: str) -> str:
@@ -119,7 +153,10 @@ def sorted_tools(tools: list[dict]) -> list[dict]:
 def quota_text(tool: dict) -> str:
     offer = tool.get("free_offer", {})
     quota = offer.get("quota_value")
-    return "额度以官网为准" if quota is None else f"额度：{quota} {offer.get('quota_unit', '')}"
+    if quota is None:
+        return "额度以官方为准"
+    unit = label(UNIT_LABELS, offer.get("quota_unit", "unknown"))
+    return f"额度：{quota} {unit}"
 
 
 def summary_card(tool: dict, rank: int | None = None) -> str:
@@ -129,7 +166,7 @@ def summary_card(tool: dict, rank: int | None = None) -> str:
     return f"""
 <article class="card">
   <h2>{rank_html}<a href="{site_url(f'/tools/{esc(tool['slug'])}/')}">{esc(tool['name'])}</a></h2>
-  <p class="meta">{esc(tool['category'])} · {esc(tool['status'])}</p>
+  <p class="meta">{esc(tool['category'])} · {esc(status_label(tool))}</p>
   <p>{esc(quota_text(tool))}</p>
   <p>{esc(summary)}</p>
   <a href="{site_url(f'/tools/{esc(tool['slug'])}/')}">查看工具详情</a>
@@ -154,7 +191,8 @@ def tool_card(tool: dict, tools_by_slug: dict[str, dict] | None = None) -> str:
     tools_by_slug = tools_by_slug or {}
     offer = tool.get("free_Offer", tool.get("free_offer", {}))
     quota = offer.get("quota_value")
-    quota_text_detail = "以官网为准" if quota is None else f"{quota} {offer.get('quota_unit', '')}"
+    quota_text_detail = "以官方为准" if quota is None else f"{quota} {label(UNIT_LABELS, offer.get('quota_unit', 'unknown'))}"
+    reset_text = label(RESET_LABELS, offer.get("reset_cycle", "unknown"))
     steps = "".join(f"<li>{esc(step)}</li>" for step in tool.get("claim_steps", []))
     alternatives = "".join(
         f"<li><a href=\"{site_url(f'/tools/{esc(a)}/')}\">{esc(tools_by_slug.get(a, {}).get('name', a))}</a></li>"
@@ -162,15 +200,20 @@ def tool_card(tool: dict, tools_by_slug: dict[str, dict] | None = None) -> str:
     )
     pricing = tool.get("pricing", {})
     paid_from = pricing.get("paid_from")
-    price_text = "以官方价格为准" if paid_from is None else f"{paid_from} {pricing.get('currency', 'unknown')}".strip()
+    currency = pricing.get("currency")
+    if paid_from is None or not currency or currency == "unknown":
+        price_text = "以官方价格为准"
+    else:
+        price_text = f"{paid_from} {currency}"
+
     return f"""
 <article>
   <h1>{esc(tool['name'])}</h1>
-  <p class="status">状态：{esc(tool['status'])}</p>
+  <p class="status">状态：{esc(status_label(tool))}</p>
   <p class="meta">{esc(tool['category'])}</p>
   <section class="offer-card">
     <p>免费额度：{esc(quota_text_detail)}</p>
-    <p>重置周期：{esc(offer.get('reset_cycle', 'unknown'))}</p>
+    <p>重置周期：{esc(reset_text)}</p>
     <p>适用条件：{esc(offer.get('eligibility', ''))}</p>
     <a href="{esc(offer.get('claim_url', tool['website']))}" rel="nofollow noopener" target="_blank">查看入口</a>
   </section>
@@ -214,11 +257,16 @@ def base_page(title: str, description: str, canonical: str, body: str, noindex: 
 
 def generate_tool_page(tool: dict, tools_by_slug: dict[str, dict]) -> None:
     path = OUTPUT_DIR / "tools" / tool["slug"] / "index.html"
+    pricing = tool.get("pricing", {})
+    currency = pricing.get("currency")
+    offers = {"@type": "Offer", "price": str(pricing.get("paid_from") or "0")}
+    if currency and currency != "unknown":
+        offers["priceCurrency"] = currency
     json_ld = {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": tool["name"],
-        "offers": {"@type": "Offer", "price": str(tool["pricing"].get("paid_from") or "0"), "priceCurrency": tool["pricing"].get("currency", "unknown")},
+        "offers": offers,
     }
     write_page(path, base_page(tool["seo"]["title"], tool["seo"]["description"], f"/tools/{tool['slug']}/", tool_card(tool, tools_by_slug), json_ld=json_ld))
 
