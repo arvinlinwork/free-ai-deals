@@ -81,6 +81,7 @@ jobs:
           AUTO_MERGE=$(python -c "import json; print(json.load(open('classify_pr.json'))['auto_merge'])")
           if [ "$AUTO_MERGE" = "True" ]; then
             gh pr merge "$PR_NUMBER" --squash --admin
+            gh workflow run collect-build-deploy.yml --ref main
           else
             echo "Classification result requires manual review; skipping merge."
           fi
