@@ -74,7 +74,7 @@ def nav_html() -> str:
 def footer_html() -> str:
     return """
 <footer>
-  <p>本站由标准化 JSON 自动生成；联盟或引流链接可能带来佣金，不影响你的价格。工具额度、价格和许可证以官方页面为准。</p>
+  <p>工具额度、价格和许可证以官方页面为准。</p>
 </footer>
 """
 
