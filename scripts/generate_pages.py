@@ -125,6 +125,9 @@ def tool_card(tool: dict, tools_by_slug: dict[str, dict] | None = None) -> str:
         f"<li><a href=\"{site_url(f'/tools/{esc(a)}/')}\">{esc(tools_by_slug.get(a, {}).get('name', a))}</a></li>"
         for a in tool.get("alternatives", [])
     )
+    pricing = tool.get("pricing", {})
+    paid_from = pricing.get("paid_from")
+    price_text = "以官方价格为准" if paid_from is None else f"{paid_from} {pricing.get('currency', 'unknown')}".strip()
     return f"""
 <article>
   <h1>{esc(tool['name'])}</h1>
@@ -139,7 +142,7 @@ def tool_card(tool: dict, tools_by_slug: dict[str, dict] | None = None) -> str:
   <ol>{steps}</ol>
   <h2>价格与免费计划</h2>
   <p>免费计划：{'是' if tool['pricing']['free_plan'] else '否'}</p>
-  <p>付费起价：{esc(tool['pricing'].get('paid_from') or '未知')} {esc(tool['pricing'].get('currency', 'unknown'))}</p>
+  <p>付费起价：{esc(price_text)}</p>
   <h2>适合谁</h2>
   <p>{esc(tool.get('short_description', ''))}</p>
   <h2>替代工具</h2>
