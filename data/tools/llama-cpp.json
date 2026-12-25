@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "id": "llama-cpp",
+  "slug": "llama-cpp",
+  "name": "llama.cpp",
+  "category": "本地推理",
+  "category_slug": "local-inference",
+  "tags": [
+    "本地推理",
+    "C/C++",
+    "开源"
+  ],
+  "website": "https://github.com/ggml-org/llama.cpp",
+  "free_offer": {
+    "offer_type": "open_source_free",
+    "quota_value": null,
+    "quota_unit": "unknown",
+    "reset_cycle": "one_time",
+    "eligibility": "可在官方仓库获取并自行部署；LICENSE：MIT License",
+    "expires_at": null,
+    "claim_url": "https://github.com/ggml-org/llama.cpp",
+    "notes": "用 C/C++ 实现大模型推理，适合 CPU/本地环境部署；模型权重许可证需另行核对。"
+  },
+  "pricing": {
+    "free_plan": true,
+    "paid_from": null,
+    "currency": "unknown"
+  },
+  "status": "free_now",
+  "source": {
+    "url": "https://github.com/ggml-org/llama.cpp",
+    "checked_at": "2026-12-25T10:09:19+08:00",
+    "parser_id": "llama_cpp_github_v1"
+  },
+  "last_verified_at": "2026-12-25T10:09:19+08:00",
+  "confidence": 0.85,
+  "seo": {
+    "title": "llama.cpp 项目信息",
+    "description": "llama.cpp 用 C/C++ 实现本地大模型推理，查看仓库说明、许可证和部署方式。"
+  },
+  "short_description": "llama.cpp 是用 C/C++ 实现的大模型推理项目，面向本地、CPU 和嵌入式等资源受限场景，常用于开源模型本地运行、量化推理和兼容后端部署。官方仓库提供 MIT License 下的项目代码；模型权重、模型格式和上游许可证仍需单独核对。实际性能取决于硬件内存、磁盘和计算能力，部署前应查看对应模型文档。",
+  "claim_steps": [
+    "打开 GitHub 仓库查看 README 和 LICENSE",
+    "按官方说明在本机或服务器完成部署",
+    "按文档连接对应模型或兼容 API 后端"
+  ],
+  "alternatives": [
+    "ollama",
+    "localai"
+  ]
+}

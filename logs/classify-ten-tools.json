@@ -1,0 +1,136 @@
+{
+  "auto_merge": false,
+  "items": [
+    {
+      "slug": "anything-llm",
+      "decision": "needs_review",
+      "reasons": [
+        "新增工具，需人工确认数据源、额度和链接。"
+      ],
+      "diff": {
+        "status": "added",
+        "fields": {
+          "status": "free_now",
+          "name": "AnythingLLM"
+        }
+      }
+    },
+    {
+      "slug": "claude",
+      "decision": "needs_review",
+      "reasons": [
+        "新增工具，需人工确认数据源、额度和链接。"
+      ],
+      "diff": {
+        "status": "added",
+        "fields": {
+          "status": "free_now",
+          "name": "Claude"
+        }
+      }
+    },
+    {
+      "slug": "groq",
+      "decision": "needs_review",
+      "reasons": [
+        "新增工具，需人工确认数据源、额度和链接。"
+      ],
+      "diff": {
+        "status": "added",
+        "fields": {
+          "status": "free_now",
+          "name": "Groq"
+        }
+      }
+    },
+    {
+      "slug": "huggingchat",
+      "decision": "needs_review",
+      "reasons": [
+        "新增工具，需人工确认数据源、额度和链接。"
+      ],
+      "diff": {
+        "status": "added",
+        "fields": {
+          "status": "free_now",
+          "name": "HuggingChat"
+        }
+      }
+    },
+    {
+      "slug": "librechat",
+      "decision": "needs_review",
+      "reasons": [
+        "新增工具，需人工确认数据源、额度和链接。"
+      ],
+      "diff": {
+        "status": "added",
+        "fields": {
+          "status": "free_now",
+          "name": "LibreChat"
+        }
+      }
+    },
+    {
+      "slug": "llama-cpp",
+      "decision": "needs_review",
+      "reasons": [
+        "新增工具，需人工确认数据源、额度和链接。"
+      ],
+      "diff": {
+        "status": "added",
+        "fields": {
+          "status": "free_now",
+          "name": "llama.cpp"
+        }
+      }
+    },
+    {
+      "slug": "localai",
+      "decision": "needs_review",
+      "reasons": [
+        "新增工具，需人工确认数据源、额度和链接。"
+      ],
+      "diff": {
+        "status": "added",
+        "fields": {
+          "status": "free_now",
+          "name": "LocalAI"
+        }
+      }
+    },
+    {
+      "slug": "ollama",
+      "decision": "needs_review",
+      "reasons": [
+        "关键字段 category 发生变化。"
+      ],
+      "diff": {
+        "status": "changed",
+        "fields": {}
+      }
+    },
+    {
+      "slug": "open-webui",
+      "decision": "needs_review",
+      "reasons": [
+        "关键字段 category 发生变化。"
+      ],
+      "diff": {
+        "status": "changed",
+        "fields": {}
+      }
+    },
+    {
+      "slug": "openrouter",
+      "decision": "needs_review",
+      "reasons": [
+        "关键字段 category 发生变化。"
+      ],
+      "diff": {
+        "status": "changed",
+        "fields": {}
+      }
+    }
+  ]
+}

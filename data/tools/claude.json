@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "id": "claude",
+  "slug": "claude",
+  "name": "Claude",
+  "category": "聊天助手",
+  "category_slug": "chat-assistants",
+  "tags": [
+    "对话助手",
+    "网页版",
+    "代码辅助"
+  ],
+  "website": "https://claude.ai",
+  "free_offer": {
+    "offer_type": "free_tier",
+    "quota_value": null,
+    "quota_unit": "unknown",
+    "reset_cycle": "unknown",
+    "eligibility": "免费账户；官方定价页列出 Free 档，标注 Free for everyone",
+    "expires_at": null,
+    "claim_url": "https://claude.ai",
+    "notes": "Free 档包含网页/移动端对话、代码、内容创作、网页搜索、记忆、文件创建等能力；用量限制和可用模型随官方政策变化。"
+  },
+  "pricing": {
+    "free_plan": true,
+    "paid_from": null,
+    "currency": "unknown"
+  },
+  "status": "free_now",
+  "source": {
+    "url": "https://www.anthropic.com/pricing",
+    "checked_at": "2026-12-25T10:09:10+08:00",
+    "parser_id": "claude_pricing_v1"
+  },
+  "confidence": 0.75,
+  "seo": {
+    "title": "Claude 免费档与官方价格查看",
+    "description": "Claude 免费档可在官方网页体验对话、代码辅助和内容创作；用量与模型以官方页面为准。"
+  },
+  "short_description": "Claude 是 Anthropic 提供的对话式 AI 助手，免费账户可在官方网页或客户端体验基础对话、代码辅助、内容创作、文件处理和网页搜索等能力。官方定价页单列 Free 档并标注 $0，Pro 与 Max 档提供更多用量；具体可用模型、使用频率和功能边界会随官方政策调整，接入前应以官方定价页和账户内限制为准。",
+  "claim_steps": [
+    "打开 Anthropic 官方定价页查看 Free、Pro 与 Max 档差异",
+    "进入 Claude 官方网页或客户端登录免费账户",
+    "在对话页核对当前可用模型和用量限制"
+  ],
+  "alternatives": [
+    "huggingchat",
+    "openrouter"
+  ],
+  "last_verified_at": "2026-12-25T10:09:10+08:00"
+}

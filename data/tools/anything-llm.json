@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "id": "anything-llm",
+  "slug": "anything-llm",
+  "name": "AnythingLLM",
+  "category": "自托管应用",
+  "category_slug": "self-hosted-apps",
+  "tags": [
+    "自托管",
+    "知识库",
+    "应用"
+  ],
+  "website": "https://github.com/Mintplex-Labs/anything-llm",
+  "free_offer": {
+    "offer_type": "open_source_free",
+    "quota_value": null,
+    "quota_unit": "unknown",
+    "reset_cycle": "one_time",
+    "eligibility": "可在官方仓库获取并自行部署；LICENSE：The MIT License",
+    "expires_at": null,
+    "claim_url": "https://github.com/Mintplex-Labs/anything-llm",
+    "notes": "一体化 AI 应用，支持文档、知识库和模型连接；模型与外部服务条款需另行核对。"
+  },
+  "pricing": {
+    "free_plan": true,
+    "paid_from": null,
+    "currency": "unknown"
+  },
+  "status": "free_now",
+  "source": {
+    "url": "https://github.com/Mintplex-Labs/anything-llm",
+    "checked_at": "2026-12-25T10:09:21+08:00",
+    "parser_id": "anything_llm_github_v1"
+  },
+  "last_verified_at": "2026-12-25T10:09:21+08:00",
+  "confidence": 0.82,
+  "seo": {
+    "title": "AnythingLLM 项目信息",
+    "description": "AnythingLLM 自托管 AI 应用，支持文档、知识库和模型连接；许可证与服务条款需核对。"
+  },
+  "short_description": "AnythingLLM 是一体化 AI 应用，面向本地或自托管场景整理文档、知识库、对话和模型连接能力，适合团队或个人搭建私有问答原型。官方仓库提供 MIT License 下的项目代码；实际接入的模型、向量存储、外部 API 和数据处理条款需单独核对。部署环境要求和功能配置以官方 README、文档为准。",
+  "claim_steps": [
+    "打开 GitHub 仓库查看 README 和 LICENSE",
+    "按官方说明在本机或服务器完成部署",
+    "按文档连接对应模型或兼容 API 后端"
+  ],
+  "alternatives": [
+    "open-webui",
+    "librechat"
+  ]
+}
