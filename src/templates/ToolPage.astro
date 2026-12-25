@@ -10,7 +10,7 @@ const { tool, related } = Astro.props;
     <p>免费额度：{tool.free_offer.quota_value ?? "以官网为准"} {tool.free_offer.quota_unit}</p>
     <p>重置周期：{tool.free_offer.reset_cycle}</p>
     <p>适用条件：{tool.free_offer.eligibility}</p>
-    <a href={tool.affiliate_url} rel="sponsored nofollow noopener" target="_blank">
+    <a href={tool.free_offer.claim_url ?? tool.website} rel="nofollow noopener" target="_blank">
       查看并领取免费额度
     </a>
   </section>
@@ -36,7 +36,6 @@ const { tool, related } = Astro.props;
     ))}
   </ul>
 
-  <p class="disclosure">{tool.disclosure}</p>
   <p>最后核验：{tool.last_verified_at}</p>
   <p>
     来源：
