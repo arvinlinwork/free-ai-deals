@@ -22,7 +22,7 @@ const { tool, related } = Astro.props;
 
   <h2>价格与免费计划</h2>
   <p>是否有免费计划：{tool.pricing.free_plan ? "是" : "否"}</p>
-  <p>付费起价：{tool.pricing.paid_from ?? "未知"} {tool.pricing.currency}</p>
+  <p>付费起价：{tool.pricing.paid_from != null ? `${tool.pricing.paid_from} ${tool.pricing.currency}` : "以官方价格为准"}</p>
 
   <h2>适合谁</h2>
   <p>{tool.short_description}</p>
