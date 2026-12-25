@@ -4,7 +4,7 @@
 
 ## 路线定稿
 
-做一个垂直“AI 免费额度/福利聚合”静态 SEO 站：GitHub Actions 定时采集 → 标准化 JSON → 自动生成单工具页与聚合页 → Cloudflare Pages 部署；PR 分级闸门控制质量；联盟/CPS 为主变现，付费推广位为第二轴，邮件订阅做长期资产，广告联盟保底。
+做一个垂直“AI 免费额度/福利聚合”静态 SEO 站：GitHub Actions 定时采集 → 标准化 JSON → 自动生成单工具页与聚合页 → GitHub Pages 部署（Cloudflare Pages 为后续可选迁移目标）；PR 分级闸门控制质量；联盟/CPS 为主变现，付费推广位为第二轴，邮件订阅做长期资产，广告联盟保底。
 
 ## 目录结构
 
@@ -90,11 +90,21 @@ python scripts/classify_changes.py --old-dir old/ --new-dir data/tools
 
 - 任务 3：本地采集 → 校验 → 分级 → 静态页生成 → 本地访问闭环已跑通，记录见 `logs/task3-local-run-2026-12-24.md`。
 - 任务 4A：远程 GitHub 仓库、GitHub Actions 构建部署和 GitHub Pages 线上闭环已跑通，记录见 `logs/task4a-deployment-2026-12-24.md`。
-- 线上站点：https://arvinlinwork.github.io/free-ai-deals/
-- 任务 4B：常规小变动、新增工具、额度超阈值、链接风险四类真实 PR 闸门已验证；PR-1 自动合并，PR-2 至 PR-4 按预期人工复核后关闭；`main` 已开启并要求 `pr-gate` 状态检查，记录见 `logs/task4b-pr-gate-2026-12-24.md`。
+- 任务 4B：常规小变动、新增工具、额度超阈值、链接风险四类真实 PR 闸门已验证；PR-1、PR-5 常规变更合并，PR-2 至 PR-4 按预期人工复核后关闭；`main` 已开启并要求 `pr-gate` 状态检查，记录见 `logs/task4b-pr-gate-2026-12-24.md`。
+- 本地结构化校验与 URL 可达性校验均已通过；首页、工具详情页、聚合页、分类页、订阅入口占位和推广位占位已生成。
+
+## 线上地址
+
+- 首页：https://arvinlinwork.github.io/free-ai-deals/
+- 工具页：
+  - https://arvinlinwork.github.io/free-ai-deals/tools/openrouter/
+  - https://arvinlinwork.github.io/free-ai-deals/tools/ollama/
+  - https://arvinlinwork.github.io/free-ai-deals/tools/open-webui/
+- 聚合页：https://arvinlinwork.github.io/free-ai-deals/free-now/
+- Sitemap：https://arvinlinwork.github.io/free-ai-deals/sitemap.json
 
 ## 后续优先级
 
-- 开启 `main` 分支保护后，再复测自动合并与人工复核闸门。
-- 正式收录前接入定时链接可达性巡检，并保留 Cloudflare Pages 迁移选项。
+- 正式收录前把 URL 可达性检查接入定时巡检；当前本地已支持 `validate.py data/tools --check-urls`。
+- 保留 Cloudflare Pages 迁移选项；当前线上托管在 GitHub Pages。
 - Open WebUI 许可证、品牌保留和再分发限制需由具备法律判断能力的人员最终复核。
