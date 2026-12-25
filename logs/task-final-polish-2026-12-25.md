@@ -21,12 +21,18 @@
 
 ## PR 闸门与部署
 
-- PR：https://github.com/arvinlinwork/free-ai-deals/pull/6
-- 标题：`feat: 完善静态页成品与 SEO 占位入口`
-- PR 闸门运行：`51698987877`，结论 success；`pr-gate` 通过，`post-merge` 成功 squash 合并。
-- main 构建部署运行：`51699267308`，结论 success；`build` 与 `deploy` 均完成。
-- 合并提交：`a1ba4e63854784eccb24c122bf07b348bdf1941d`
-- 已删除收尾分支 `feature/page-polish-final`。
+- 页面完善 PR：https://github.com/arvinlinwork/free-ai-deals/pull/6
+  - 标题：`feat: 完善静态页成品与 SEO 占位入口`
+  - PR 闸门运行：`51698987877`，结论 success；`pr-gate` 通过，`post-merge` 成功 squash 合并。
+  - main 构建部署运行：`51699267308`，结论 success；`build` 与 `deploy` 均完成。
+  - 合并提交：`a1ba4e63854784eccb24c122bf07b348bdf1941d`
+- 流水线自动触发 PR：https://github.com/arvinlinwork/free-ai-deals/pull/10
+  - 标题：`fix: post-merge 补充 actions 权限`
+  - 目标：approved PR 由 post-merge 合并后自动触发 main 的 build/deploy。
+  - PR 闸门运行：`51700369961`，结论 success；`pr-gate` 通过，`post-merge` 成功 squash 合并。
+  - 自动拉起的 main 构建部署运行：`51700435662`，结论 success；`build` 与 `deploy` 均完成。
+  - 最终合并提交：`58b80b04371f7632b5bfe23c586c07722d6126a8`
+- 已删除所有临时收尾分支。
 
 ## 线上核对
 
