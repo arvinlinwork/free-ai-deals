@@ -90,14 +90,16 @@ python scripts/classify_changes.py --old-dir old/ --new-dir data/tools
 
 - 早期闭环：本地采集 → 校验 → 分级 → 静态页生成 → GitHub 仓库 → GitHub Pages 部署已跑通，历史记录见 `logs/` 目录。
 - 当前收录 10 个已核验工具：Claude、HuggingChat、OpenRouter、Groq、Ollama、llama.cpp、LocalAI、Open WebUI、LibreChat、AnythingLLM。
-- 页面已包含首页、分类总览、4 个分类页、榜单/对比清单、单工具详情页和当前可免费聚合页。
+- 页面已包含首页、分类总览、4 个分类页、榜单/对比清单、3 个选型指南页、咨询代跑说明页、单工具详情页和当前可免费聚合页。
 - 新增工具与既有分类调整按 PR 分级规则进入人工复核；本地结构化校验与 URL 可达性校验已通过。
-- 流量路径评估见 `logs/traffic-paths-2026-12-25.md`，优先方向为 SEO 基础、开发者社区分发、中文问答内容复用和订阅回访。
+- 流量路径评估见 `logs/traffic-paths-2026-12-25.md`；国内服务型验证计划见 `logs/monetization-plan-2026-12-26.md`。
 
 ## 线上地址
 
 - 首页：https://arvinlinwork.github.io/free-ai-deals/
 - 分类总览：https://arvinlinwork.github.io/free-ai-deals/categories/
+- 选型指南：https://arvinlinwork.github.io/free-ai-deals/guides/
+- 咨询代跑：https://arvinlinwork.github.io/free-ai-deals/services/
 - 榜单清单：https://arvinlinwork.github.io/free-ai-deals/compare/
 - 当前可免费聚合页：https://arvinlinwork.github.io/free-ai-deals/free-now/
 - 工具页：
@@ -115,8 +117,9 @@ python scripts/classify_changes.py --old-dir old/ --new-dir data/tools
 
 ## 后续优先级
 
+- 优先按 5 小时/周、国内市场验证选型咨询与单工具代跑：先收集有效咨询问题，再决定是否扩大服务范围。
 - 补充部署指南、FAQ、对比表格和工具替代清单，提升页面深度与长尾覆盖。
 - 把 URL 可达性检查接入定时巡检；当前本地已支持 `validate.py data/tools --check-urls`。
-- 接入轻量访问统计和邮件订阅后，按真实访问数据调整 SEO 与内容分发方向。
+- 接入轻量访问统计、咨询表单和邮件订阅后，按真实访问数据调整 SEO 与内容分发方向。
 - 保留 Cloudflare Pages 或正式域名迁移选项；当前线上托管在 GitHub Pages。
 - Open WebUI 许可证、品牌保留和再分发限制需由具备法律判断能力的人员最终复核。
