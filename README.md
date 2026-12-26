@@ -92,7 +92,7 @@ python scripts/classify_changes.py --old-dir old/ --new-dir data/tools
 - 当前收录 10 个已核验工具：Claude、HuggingChat、OpenRouter、Groq、Ollama、llama.cpp、LocalAI、Open WebUI、LibreChat、AnythingLLM。
 - 页面已包含首页、分类总览、4 个分类页、榜单/对比清单、3 个选型指南页、咨询代跑说明页、单工具详情页和当前可免费聚合页。
 - 新增工具与既有分类调整按 PR 分级规则进入人工复核；本地结构化校验与 URL 可达性校验已通过。
-- 流量路径评估见 `logs/traffic-paths-2026-12-25.md`；国内服务型验证计划见 `logs/monetization-plan-2026-12-26.md`。
+- 流量路径评估见 `logs/traffic-paths-2026-12-25.md`；国内服务型验证计划见 `logs/monetization-plan-2026-12-26.md`，同类服务原始数据记录表见 `logs/market-validation-template.csv`。
 
 ## 线上地址
 
