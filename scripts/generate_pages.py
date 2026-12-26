@@ -23,6 +23,60 @@ AGGREGATES = [
     {"slug": "new", "status": "new", "title": "新收录 AI 工具"},
 ]
 
+GUIDES = [
+    {
+        "slug": "self-hosted-chat-ui",
+        "title": "自托管聊天前端选型",
+        "summary": "比较 Open WebUI、LibreChat、AnythingLLM 的界面定位、知识库能力和部署场景。",
+        "slugs": ["open-webui", "librechat", "anything-llm"],
+        "questions": ["是否需要图形聊天界面", "是否需要接入私有文档或知识库", "是否需要连接本地模型或兼容接口"],
+    },
+    {
+        "slug": "local-inference",
+        "title": "本地大模型推理选型",
+        "summary": "比较 Ollama、llama.cpp、LocalAI 的部署方式、资源场景和接口方向。",
+        "slugs": ["ollama", "llama-cpp", "localai"],
+        "questions": ["是否要求离线或内网运行", "设备是 CPU、显卡还是服务器", "是否需要对外提供兼容接口"],
+    },
+    {
+        "slug": "developer-api",
+        "title": "开发者 API 入口对比",
+        "summary": "比较 OpenRouter 与 Groq 的聚合接入、模型方向和开发者使用场景。",
+        "slugs": ["openrouter", "groq"],
+        "questions": ["是否需要一个入口接入多个模型", "是否优先关注推理速度", "是否需要按官方页面核对额度和计费"],
+    },
+]
+
+SERVICE_TIERS = [
+    {
+        "name": "选型轻咨询",
+        "price": "99–199 元",
+        "scope": ["收集用途、设备、预算和数据敏感度", "给出 2–3 个可核验工具方案", "整理官方价格、许可证和部署风险"],
+        "deliverable": "一页选型说明和工具对比清单",
+    },
+    {
+        "name": "单工具部署代跑",
+        "price": "299–599 元",
+        "scope": ["完成单个工具或接口的基础部署配置", "连接指定本地模型、兼容接口或官方服务", "记录部署步骤和验收方式"],
+        "deliverable": "部署文档、可用入口和基础配置说明",
+    },
+    {
+        "name": "知识库或聊天前端搭建",
+        "price": "599–1299 元",
+        "scope": ["确认使用场景和文档范围", "部署聊天前端或知识库基础链路", "完成基础接入和验收测试"],
+        "deliverable": "搭建说明、验收文档和有限配置支持",
+    },
+]
+
+INQUIRY_FIELDS = [
+    "主要用途：聊天、知识库、接口接入还是本地模型",
+    "部署方式：本机、自有服务器或云端环境",
+    "数据敏感度：是否涉及私有文档、业务数据或内网环境",
+    "现有条件：设备系统、显卡、内存、磁盘或已有账号",
+    "预算区间和期望完成时间",
+    "希望优先接入的工具或模型",
+]
+
 MIN_ITEMS_NOINDEX = 3
 MIN_COMPARE_ITEMS = 5
 
@@ -72,7 +126,9 @@ NAV_ITEMS = [
     ("/", "首页"),
     ("/free-now/", "当前可免费"),
     ("/categories/", "分类"),
+    ("/guides/", "选型指南"),
     ("/compare/", "榜单"),
+    ("/services/", "咨询代跑"),
     ("/limited/", "限免"),
     ("/new/", "新收录"),
 ]
@@ -279,6 +335,69 @@ def comparison_body(title: str, tools: list[dict]) -> str:
     return f"<h1>{esc(title)}</h1><p class=\"meta\">排序依据：当前收录顺序与核验置信度，不代表官方排名；额度、价格和许可证以官方页面为准。</p>{cards}{subscription_slot()}"
 
 
+def guide_overview_body(guides: list[dict], tools_by_slug: dict[str, dict]) -> str:
+    cards = ""
+    for guide in guides:
+        filtered = [tools_by_slug[slug] for slug in guide["slugs"] if slug in tools_by_slug]
+        cards += f"""
+<div class="card">
+  <h2><a href="{site_url(f'/guides/{esc(guide['slug'])}/')}">{esc(guide['title'])}</a></h2>
+  <p>{esc(guide['summary'])}</p>
+  <p class="meta">收录 {len(filtered)} 个相关工具</p>
+</div>
+"""
+    return f"<h1>AI 工具选型指南</h1><p>按使用场景整理工具对比，帮助判断本地推理、自托管界面和开发者接口方向。</p>{cards}{subscription_slot()}"
+
+
+def guide_body(guide: dict, tools_by_slug: dict[str, dict]) -> str:
+    filtered = [tools_by_slug[slug] for slug in guide["slugs"] if slug in tools_by_slug]
+    questions = "".join(f"<li>{esc(question)}</li>" for question in guide["questions"])
+    cards = "".join(summary_card(tool) for tool in filtered)
+    return f"""
+<h1>{esc(guide['title'])}</h1>
+<p>{esc(guide['summary'])}</p>
+<h2>先判断这几个问题</h2>
+<ul>{questions}</ul>
+{cards}
+<p><a href="{site_url('/services/')}">需要进一步确认方案，可查看咨询代跑说明</a>。</p>
+{subscription_slot()}
+"""
+
+
+def service_body() -> str:
+    tiers = ""
+    for tier in SERVICE_TIERS:
+        scope = "".join(f"<li>{esc(item)}</li>" for item in tier["scope"])
+        tiers += f"""
+<div class="card">
+  <h2>{esc(tier['name'])}</h2>
+  <p class="meta">参考报价：{esc(tier['price'])}</p>
+  <ul>{scope}</ul>
+  <p>交付物：{esc(tier['deliverable'])}</p>
+</div>
+"""
+    fields = "".join(f"<li>{esc(item)}</li>" for item in INQUIRY_FIELDS)
+    return f"""
+<h1>AI 工具选型与部署咨询代跑</h1>
+<p>面向国内个人和小团队，提供工具选型、单工具部署配置和基础知识库搭建说明。报价、范围和交付物以确认后的方案为准；本站不承诺模型效果、经营收益或官方政策长期不变。</p>
+{tiers}
+<section class="card">
+  <h2>交付与付款说明</h2>
+  <ul>
+    <li>先确认用途、设备、范围和交付物，再给出报价。</li>
+    <li>轻咨询可先交付说明清单；部署类服务收取定金后开始，验收后结尾款。</li>
+    <li>超出原定范围的安装、迁移、定制开发和长期维护，需要另行确认报价。</li>
+    <li>支持范围限于配置和文档说明；模型效果、上游服务稳定性和官方政策变化以官方页面为准。</li>
+  </ul>
+</section>
+<section class="slot">
+  <h2>咨询前准备信息</h2>
+  <ul>{fields}</ul>
+  <p>第三方咨询表单待接入；服务接入前，本站不在页面内保存联系方式。</p>
+</section>
+"""
+
+
 def aggregate_body(title: str, tools: list[dict], categories: list[dict]) -> str:
     cards = "".join(summary_card(tool) for tool in tools)
     compare = "" if len(tools) >= MIN_COMPARE_ITEMS else "<p>工具不足 5 个，暂不生成对比榜单页。</p>"
@@ -327,6 +446,25 @@ def main() -> None:
     )
     sitemap.append({"path": "/categories/", "url": absolute_url("/categories/"), "lastmod": datetime.now(timezone.utc).isoformat(), "index": True})
 
+    write_page(
+        OUTPUT_DIR / "guides" / "index.html",
+        base_page("AI 工具选型指南", "按自托管界面、本地推理和开发者接口场景整理工具对比。", "/guides/", guide_overview_body(GUIDES, tools_by_slug)),
+    )
+    sitemap.append({"path": "/guides/", "url": absolute_url("/guides/"), "lastmod": datetime.now(timezone.utc).isoformat(), "index": True})
+    for guide in GUIDES:
+        guide_path = f"/guides/{guide['slug']}/"
+        write_page(
+            OUTPUT_DIR / "guides" / guide["slug"] / "index.html",
+            base_page(guide["title"], guide["summary"], guide_path, guide_body(guide, tools_by_slug)),
+        )
+        sitemap.append({"path": guide_path, "url": absolute_url(guide_path), "lastmod": datetime.now(timezone.utc).isoformat(), "index": True})
+
+    write_page(
+        OUTPUT_DIR / "services" / "index.html",
+        base_page("AI 工具选型与部署咨询代跑", "面向国内个人和小团队的选型说明、单工具部署配置和基础知识库搭建服务。", "/services/", service_body()),
+    )
+    sitemap.append({"path": "/services/", "url": absolute_url("/services/"), "lastmod": datetime.now(timezone.utc).isoformat(), "index": True})
+
     compare_tools = [tool for tool in tools if tool["status"] == "free_now"]
     if len(compare_tools) >= MIN_COMPARE_ITEMS:
         write_page(
@@ -353,7 +491,7 @@ def main() -> None:
         json.dumps({"base_url": BASE_URL, "base_path": BASE_PATH, "pages": sitemap}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    print(f"已生成 {len(tools)} 个单工具页、{len(categories)} 个分类页、聚合页和 sitemap 清单。")
+    print(f"已生成 {len(tools)} 个单工具页、{len(categories)} 个分类页、{len(GUIDES)} 个选型指南页、服务页和 sitemap 清单。")
 
 
 if __name__ == "__main__":
